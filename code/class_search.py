@@ -19,9 +19,10 @@ which is solved by iterated drop-and-refill on the induced graph.  When the clas
 grows, the pool, the conflict counts and the graph are rebuilt around the new
 class and the search continues.
 
-This is how the 7,080-line class shipped in data/class_patch.json was found,
-starting from the published 7,077-line class.  It is a hill climb: each pass adds
-one or two lines, and nothing here is a certificate of maximality.
+This is how the 7,082-line class shipped in data/class_patch.json was found, in
+six passes from the published 7,077-line class.  Each run is a hill climb from a
+random pool, so a re-run will produce a class of similar but not identical size;
+--save never replaces a larger class that is already stored.
 
 usage
 -----
@@ -153,6 +154,13 @@ def main():
           flush=True)
 
     if a.save and len(base) > len(start):
+        path = os.path.join(L.ROOT, "data", "class_patch.json")
+        if os.path.exists(path):
+            old = json.load(open(path))
+            if old.get("lines", 0) >= len(base):
+                print(f"{path} already holds a class of {old.get('lines')} lines; "
+                      f"not overwriting it with {len(base)}")
+                return
         # store only what we contributed: the base indices we delete and the lines we add
         key = set(map(tuple, start.astype(np.int64).tolist()))
         keep, add = [], []
@@ -165,7 +173,6 @@ def main():
         remove = [i for i, row in enumerate(start.tolist()) if tuple(row) not in kept]
         out = {"base_lines": int(len(start)), "lines": int(len(base)),
                "remove_indices": remove, "add_lines": add}
-        path = os.path.join(L.ROOT, "data", "class_patch.json")
         json.dump(out, open(path, "w"))
         print(f"wrote {path}: remove {len(remove)}, add {len(add)} "
               f"-> {len(keep) + len(add)} lines")
