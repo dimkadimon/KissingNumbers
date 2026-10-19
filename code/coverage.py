@@ -122,26 +122,37 @@ def swaps(ids, sel, cov, rounds=40, cand_j=26, cand_i=8):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--grown", action="store_true",
+                    help="use the enlarged class (data/class_patch.json)")
     ap.add_argument("--t", type=int, required=True)
     ap.add_argument("--pool", type=int, default=4000)
     ap.add_argument("--words", type=int, default=170)
     ap.add_argument("--seed", type=int, default=909)
     ap.add_argument("--perturb", type=int, default=20)
+    ap.add_argument("--seed-family", default=None,
+                    help="start from the images of an existing family (.npz)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
     t0 = time.time()
-    G, gens, cls = L.load_gram(), L.load_gens(), L.load_class()
+    G, gens, cls = L.load_gram(), L.load_gens(), L.load_class(a.grown)
     rng = np.random.default_rng(a.seed + 1)
     proj = rng.integers(-2 ** 29, 2 ** 29, size=(48, 2)).astype(np.int64)
     n = len(cls)
 
     mats = build_pool(a.pool, G, gens, a.words, a.seed)
+    seed_sel = []
+    if a.seed_family:
+        for m in L.load_family(a.seed_family)[:a.t]:
+            assert L.isometry_ok(m, G)
+            mats.insert(len(seed_sel), m)
+            seed_sel.append(len(seed_sel))
+        print(f"seeded with {len(seed_sel)} images of {a.seed_family}", flush=True)
     print(f"pool {len(mats)} [{time.time()-t0:.0f}s]", flush=True)
     ids, n_ids = incidence(mats, cls, proj)
     print(f"distinct lines in pool {n_ids} [{time.time()-t0:.0f}s]", flush=True)
 
-    sel, cov = greedy(ids, n_ids, a.t)
+    sel, cov = greedy(ids, n_ids, a.t, seed=seed_sel)
     sel, cov = swaps(ids, sel, cov)
     best = int(np.count_nonzero(cov))
     print(f"greedy+swaps S={best} (loss {a.t*n-best}) [{time.time()-t0:.0f}s]", flush=True)

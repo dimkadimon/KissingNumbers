@@ -23,27 +23,37 @@ import liftlib as L
 
 
 def check_class(cls, G):
-    norms = set(int(c @ G @ c) for c in cls)
+    """c G c^T = 6 for every line and |c G c'^T| <= 2 for distinct lines.
+
+    Integer arithmetic throughout, so the test is exact; the block loop keeps the
+    memory at O(400 * |C|) instead of O(|C|^2).
+    """
+    norms = set(np.einsum("ij,ij->i", cls @ G, cls).tolist())
     assert norms == {6}, f"class norms {norms}"
+    n = len(cls)
     worst = 0
-    for i in range(len(cls)):
-        row = cls @ G @ cls[i]
-        worst = max(worst, int(np.abs(np.delete(row, i)).max()))
+    for s in range(0, n, 400):
+        X = np.abs((cls[s:s + 400] @ G) @ cls.T)
+        for k in range(len(X)):
+            X[k, s + k] = 0
+        worst = max(worst, int(X.max()))
+        del X
     assert worst <= 2, f"class has a pair at |<c,c'>| = {worst} > 2"
-    # distinct lines
-    U = np.unique(L.canon_rows(cls), axis=0)
-    assert len(U) == len(cls), "class has repeated lines"
+    U = np.unique(L.canon_rows(cls), axis=0)          # distinct lines
+    assert len(U) == n, "class has repeated lines"
     return norms, worst
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--grown", action="store_true",
+                    help="use the enlarged class (data/class_patch.json)")
     ap.add_argument("family")
     ap.add_argument("--t", type=int, nargs="+", required=True)
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
 
-    G, cls = L.load_gram(), L.load_class()
+    G, cls = L.load_gram(), L.load_class(a.grown)
     print(f"family {a.family}")
     fam = L.load_family(a.family)
     print(f"  {len(fam)} isometries stored")

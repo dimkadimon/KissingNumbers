@@ -25,6 +25,7 @@ contains it.  With S = |union_i C0 A_i| the count is
 
     N(48+k) = 52416000 + 2S + 2t.
 """
+import json
 import numpy as np
 import os
 
@@ -63,19 +64,38 @@ def load_gens():
     return np.load(os.path.join(EXT, "p48p_gens.npy")).astype(np.int64)
 
 
-def load_class():
+def load_class(grown=False):
     """The 7,077-line class of P48p.
 
     It belongs to the supplementary data of Yang et al. (arXiv:2609.35051) and is
     not redistributed in this repository; fetch it once with
 
         python code/fetch_data.py
+
+    grown=True applies data/class_patch.json on top of it: the lines we delete
+    from the published class and the lines we add, which together give a larger
+    class of this paper.  Without the patch the published class is returned.
     """
     path = os.path.join(EXT, "class_p48_7077.npy")
     if not os.path.exists(path):
         import fetch_data
         fetch_data.main()
-    return np.load(path).astype(np.int64)
+    cls = np.load(path).astype(np.int64)
+    patch = os.path.join(ROOT, "data", "class_patch.json")
+    if grown and os.path.exists(patch):
+        cls = apply_patch(cls, patch)
+    return cls
+
+
+def apply_patch(cls, path):
+    with open(path) as f:
+        p = json.load(f)
+    drop = set(p["remove_indices"])
+    keep = [row for i, row in enumerate(cls.tolist()) if i not in drop]
+    add = [list(map(int, row)) for row in p["add_lines"]]
+    out = np.array(keep + add, dtype=np.int64)
+    assert len(out) == p["lines"], f"patch expects {p['lines']} lines, got {len(out)}"
+    return out
 
 
 def canon_rows(V):

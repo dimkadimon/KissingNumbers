@@ -17,6 +17,8 @@ from coverage import build_pool, incidence, greedy
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--grown", action="store_true",
+                    help="use the enlarged class (data/class_patch.json)")
     ap.add_argument("--pool", type=int, default=4000)
     ap.add_argument("--tmax", type=int, default=640)
     ap.add_argument("--seed", type=int, default=909)
@@ -26,7 +28,7 @@ def main():
     a = ap.parse_args()
 
     t0 = time.time()
-    G, gens, cls = L.load_gram(), L.load_gens(), L.load_class()
+    G, gens, cls = L.load_gram(), L.load_gens(), L.load_class(a.grown)
     rng = np.random.default_rng(a.seed + 1)
     proj = rng.integers(-2 ** 29, 2 ** 29, size=(48, 2)).astype(np.int64)
     mats = build_pool(a.pool, G, gens, seed=a.seed)

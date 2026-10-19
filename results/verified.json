@@ -1,93 +1,106 @@
 {
  "1": {
-  "N": 52430156,
-  "S": 7077,
-  "family": "families/family_t640.npz",
+  "N": 52430166,
+  "S": 7082,
+  "class_lines": 7082,
+  "family": "families/family_t1.npz",
   "loss": 0,
   "t": 1
  },
  "12": {
-  "N": 52585794,
-  "S": 84885,
-  "family": "families/family_t640.npz",
-  "loss": 39,
+  "N": 52585916,
+  "S": 84946,
+  "class_lines": 7082,
+  "family": "families/family_t12.npz",
+  "loss": 38,
   "t": 12
  },
  "120": {
-  "N": 54089658,
-  "S": 836709,
-  "family": "families/family_t640.npz",
-  "loss": 12531,
+  "N": 54091260,
+  "S": 837510,
+  "class_lines": 7082,
+  "family": "families/family_t120.npz",
+  "loss": 12330,
   "t": 120
  },
  "153": {
-  "N": 54539578,
-  "S": 1061636,
-  "family": "families/family_t640.npz",
-  "loss": 21145,
+  "N": 54541902,
+  "S": 1062798,
+  "class_lines": 7082,
+  "family": "families/family_t153.npz",
+  "loss": 20748,
   "t": 153
  },
  "20": {
-  "N": 52698754,
-  "S": 141357,
-  "family": "families/family_t640.npz",
-  "loss": 183,
+  "N": 52698960,
+  "S": 141460,
+  "class_lines": 7082,
+  "family": "families/family_t20.npz",
+  "loss": 180,
   "t": 20
  },
  "255": {
-  "N": 55901666,
-  "S": 1742578,
-  "family": "families/family_t640.npz",
-  "loss": 62057,
+  "N": 55906248,
+  "S": 1744869,
+  "class_lines": 7082,
+  "family": "families/family_t255.npz",
+  "loss": 61041,
   "t": 255
  },
  "3": {
-  "N": 52458468,
-  "S": 21231,
-  "family": "families/family_t640.npz",
+  "N": 52458498,
+  "S": 21246,
+  "class_lines": 7082,
+  "family": "families/family_t3.npz",
   "loss": 0,
   "t": 3
  },
  "302": {
-  "N": 56516098,
-  "S": 2049747,
+  "N": 56520630,
+  "S": 2052013,
+  "class_lines": 7082,
   "family": "families/family_t302.npz",
-  "loss": 87507,
+  "loss": 86751,
   "t": 302
  },
  "36": {
-  "N": 52923982,
-  "S": 253955,
-  "family": "families/family_t640.npz",
-  "loss": 817,
+  "N": 52924390,
+  "S": 254159,
+  "class_lines": 7082,
+  "family": "families/family_t36.npz",
+  "loss": 793,
   "t": 36
  },
  "378": {
-  "N": 57491040,
-  "S": 2537142,
+  "N": 57494444,
+  "S": 2538844,
+  "class_lines": 7082,
   "family": "families/family_t378.npz",
-  "loss": 137964,
+  "loss": 138152,
   "t": 378
  },
  "577": {
-  "N": 59935058,
-  "S": 3758952,
-  "family": "families/family_t577b.npz",
-  "loss": 324477,
+  "N": 59943094,
+  "S": 3762970,
+  "class_lines": 7082,
+  "family": "families/family_t577.npz",
+  "loss": 323344,
   "t": 577
  },
  "6": {
-  "N": 52500932,
-  "S": 42460,
-  "family": "families/family_t640.npz",
+  "N": 52500992,
+  "S": 42490,
+  "class_lines": 7082,
+  "family": "families/family_t6.npz",
   "loss": 2,
   "t": 6
  },
  "63": {
-  "N": 53301852,
-  "S": 442863,
-  "family": "families/family_t640.npz",
-  "loss": 2988,
+  "N": 53302554,
+  "S": 443214,
+  "class_lines": 7082,
+  "family": "families/family_t63.npz",
+  "loss": 2952,
   "t": 63
  }
 }
