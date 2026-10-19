@@ -18,14 +18,13 @@ construction, in the other two.
 | 57 | 9 | 153 | record code (306) | 54,534,176 | KissingNumbers [2] | **54,539,578** | +5,402 |
 | 58 | 10 | 255 | record code (510) | 55,893,422 | KissingNumbers [2] | **55,901,666** | +8,244 |
 | 59 | 11 | 302 | record code (604) | 56,505,668 | KissingNumbers [2] | **56,516,098** | +10,430 |
-| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,487,892** | +10,769 |
-| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,932,742** | **+34,048** |
+| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,491,040** | +13,917 |
+| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,935,058** | **+36,364** |
 
 The construction, the count formula and the whole framework are due to Yang et al. [1]; the
 range 49–61 was first tabulated in [2]. What is new here is the *choice of images*: the point
 count depends on the images only through the size $S$ of their union, and treating that as a
-maximum-coverage problem over pools of 4,000 automorphic images gives $S$ within
-$0.1$–$1.1\%$ of the trivial bound $7077t$, which is where the margins come from.
+maximum-coverage problem over pools of 4,000 automorphic images gives $S$ between $92\%$ and $100\%$ of the trivial bound $7077t$, which is where the margins come from.
 
 ## The construction
 
@@ -46,8 +45,9 @@ The images are the only free choice, and only through $S$.
 ```sh
 pip install numpy
 python code/fetch_data.py          # downloads the 7,077-line class (third-party data)
-python code/verify.py families/family_t640.npz --t 63 120 153 255 378
-python code/verify.py families/family_t577.npz --t 577
+python code/verify.py families/family_t640.npz --t 63 120 153 255
+python code/verify.py families/family_t378.npz --t 378
+python code/verify.py families/family_t577b.npz --t 577
 ```
 
 `code/verify.py` re-derives every number from the stored matrices: it checks each $A_i$ is an

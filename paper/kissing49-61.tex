@@ -27,7 +27,7 @@
 \begin{abstract}
 We give explicit kissing configurations in $\R^d$ for every $d=49,\dots,61$. The lower
 bound is improved over the best previously published value in eleven of these thirteen
-dimensions, by margins from $2$ to $34{,}048$ points, and meets the trivial ceiling of the
+dimensions, by margins from $2$ to $36{,}364$ points, and meets the trivial ceiling of the
 construction in the remaining two. The configurations are obtained from the antipodal block
 lift of Yang et al.\ applied to the $52{,}416{,}000$-point minimal shell of the extremal even
 unimodular lattice $P_{48p}$, using a class of $7{,}077$ minimal lines and, in each dimension,
@@ -36,7 +36,7 @@ pairs. The point count equals $52{,}416{,}000+2S+2t$, where $t$ is the number of
 pairs and $S$ is the size of the \emph{union} of $t$ isometric images of the class; we treat
 the selection of those images as a maximum-coverage problem and solve it by greedy search with
 iterated local search over pools of $4{,}000$ automorphic images, reaching
-$98.9$--$100\%$ of the trivial bound $7{,}077t$. All results are verified in exact integer
+$92$--$100\%$ of the trivial bound $7{,}077t$. All results are verified in exact integer
 arithmetic, and the certificates are distributed with the code.
 Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
 \end{abstract}
@@ -221,12 +221,12 @@ $d$ & $k$ & $t$ & previous best & source & \textbf{this work} & margin \\
 57 & 9 & 153 & 54{,}534{,}176 & \cite{KissNum} & \textbf{54{,}539{,}578} & $5{,}402$ \\
 58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}901{,}666} & $8{,}244$ \\
 59 & 11 & 302 & 56{,}505{,}668 & \cite{KissNum} & \textbf{56{,}516{,}098} & $10{,}430$ \\
-60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}487{,}892} & $10{,}769$ \\
-61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}932{,}742} & $34{,}048$ \\
+60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}491{,}040} & $13{,}917$ \\
+61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}935{,}058} & $36{,}364$ \\
 \bottomrule
 \end{tabular}
 \caption{Lower bounds for $K(d)$, $49\le d\le 61$. The margin is the difference from the best
-previously published value; total margin $74{,}161$. In dimensions $49$ and $50$ the union of
+previously published value; total margin $79{,}625$. In dimensions $49$ and $50$ the union of
 the chosen images is already disjoint ($S=7{,}077t$), so the construction's ceiling is
 attained and the two values coincide.}
 \label{tab:main}
@@ -253,8 +253,8 @@ $d$ & $t$ & $S$ & max $7{,}077t$ & loss & $S/(7{,}077t)$ \\
 57 & 153 & 1{,}061{,}636 & 1{,}082{,}781 & 21{,}145 & $98.047\%$ \\
 58 & 255 & 1{,}742{,}578 & 1{,}804{,}635 & 62{,}057 & $96.561\%$ \\
 59 & 302 & 2{,}049{,}747 & 2{,}137{,}254 & 87{,}507 & $95.906\%$ \\
-60 & 378 & 2{,}535{,}568 & 2{,}675{,}106 & 139{,}538& $94.784\%$ \\
-61 & 577 & 3{,}757{,}794 & 4{,}083{,}429 & 325{,}635& $92.026\%$ \\
+60 & 378 & 2{,}537{,}142 & 2{,}675{,}106 & 137{,}964& $94.842\%$ \\
+61 & 577 & 3{,}758{,}952 & 4{,}083{,}429 & 324{,}477& $92.054\%$ \\
 \bottomrule
 \end{tabular}
 \caption{The union sizes behind Table~\ref{tab:main}. The last column is the fraction of the
@@ -265,8 +265,8 @@ as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx 2.4$ for a random 
 
 The margins are largest where the published families were furthest from their own ceiling. For
 $d=61$ the value in \cite{KissNum} corresponds to $S=3{,}740{,}770$, i.e.\ $91.6\%$ of the
-ceiling, while the family given here reaches $92.0\%$ and gains $16{,}813$ lines --- worth
-$34{,}048$ points, since every line is worth two points. In the low dimensions the gains are
+ceiling, while the family given here reaches $92.1\%$ and gains $18{,}182$ lines --- worth
+$36{,}364$ points, since every line is worth two points. In the low dimensions the gains are
 necessarily tiny: at $d=51$ the ceiling allows $t\cdot7{,}077=42{,}462$ lines and only two of
 them are lost.
 
@@ -285,9 +285,9 @@ The construction is capped by
 \begin{equation}\label{eq:ceiling}
 K(48+k)\ \le\ 52{,}416{,}000+2\cdot 7{,}077\,t+2t ,
 \end{equation}
-which for $d=61$ ($t=577$) is $60{,}574{,}780$. Our value is $99.0\%$ of that wall, and
-$1.1\%$ below it, so at most $641{,}038$ further points are available in this dimension from any
-class family and any image selection. The only remaining lever inside the framework is a larger
+which for $d=61$ ($t=577$) is $60{,}574{,}780$. Our value is $98.9\%$ of that wall, so at most
+$639{,}722$ further points are available in this dimension from any class family and any image
+selection. The only remaining lever inside the framework is a larger
 class: replacing $7{,}077$ lines by some larger set satisfying \eqref{eq:class} scales every
 entry by the same factor, worth $2$ points per line per image. Dimension $61$ would rise by
 about $17\%$ if a class of $8{,}250$ lines existed. This is the ``class problem'', open in the
