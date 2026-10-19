@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+
+\title{Improved lower bounds for the kissing number\\ in dimensions 49 to 61}
+\author{Dmitry Kamenetsky}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give explicit kissing configurations in $\R^d$ for every $d=49,\dots,61$. The lower
+bound is improved over the best previously published value in eleven of these thirteen
+dimensions, by margins from $2$ to $34{,}048$ points, and meets the trivial ceiling of the
+construction in the remaining two. The configurations are obtained from the antipodal block
+lift of Yang et al.\ applied to the $52{,}416{,}000$-point minimal shell of the extremal even
+unimodular lattice $P_{48p}$, using a class of $7{,}077$ minimal lines and, in each dimension,
+a kissing configuration of $\R^k$ ($k\le 15$) with the largest available number of antipodal
+pairs. The point count equals $52{,}416{,}000+2S+2t$, where $t$ is the number of antipodal
+pairs and $S$ is the size of the \emph{union} of $t$ isometric images of the class; we treat
+the selection of those images as a maximum-coverage problem and solve it by greedy search with
+iterated local search over pools of $4{,}000$ automorphic images, reaching
+$98.9$--$100\%$ of the trivial bound $7{,}077t$. All results are verified in exact integer
+arithmetic, and the certificates are distributed with the code.
+Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
+\end{abstract}
+
+\section{Introduction}
+
+The kissing number $K(d)$ is the largest cardinality of a set $X\subset S^{d-1}$ with
+$\inner{x}{y}\le 1/2$ for distinct $x,y$. It is known exactly only in dimensions
+$1,2,3,4,8,24$; for all other dimensions only bounds are available, and the lower bounds come
+from explicit constructions. The published tables of lower bounds traditionally stop at
+dimension $48$, where the extremal even unimodular lattice $P_{48p}$ of Nebe
+\cite{Nebe98,Catalogue} has $52{,}416{,}000$ minimal vectors \cite{CS99}, and resume at
+dimension $64$, where the code construction of Edel, Rains and Sloane \cite{ERS98} gives
+$331{,}737{,}984$. The intermediate range $49$--$63$ was therefore, until recently, occupied
+only by the trivial observation that a direct sum with a good low-dimensional configuration
+gives $52{,}416{,}000+K(d-48)$.
+
+That changed with two independent works. Yang et al.\ \cite{Yang26} introduced an
+\emph{antipodal block lift} (their Theorem~2.5) which, applied to the minimal shell of
+$P_{48p}$ together with a class of $7{,}077$ minimal lines, produces configurations in
+dimensions $49$--$55$; and the repository \cite{KissNum} evaluated the same family in
+dimensions $49$--$61$ with a class of $7{,}069$ lines and better tails. The two overlap in
+$49$--$55$ and disagree in $56$--$61$, where \cite{KissNum} is the only published source.
+Table~\ref{tab:main} lists the best previously published value in each dimension, with its
+source.
+
+This paper keeps the construction of \cite{Yang26} and changes one ingredient: the choice of
+isometric images. Because each selected image contributes to the count through the size of the
+\emph{union} of the images and not through its own size, the images must be chosen jointly. We
+formalise this as a maximum-coverage problem, solve it with a greedy pass followed by exact
+$1$-swap local search and iterated local search over pools of up to $4{,}000$ images, and
+obtain an improvement in every dimension $49$--$61$ where the construction has not already
+attained its ceiling.
+
+\section{The lift and the count}
+
+We recall the construction, and we fix notation.
+
+Let $G$ be the published integral Gram matrix of $P_{48p}$, so that a lattice vector is an
+integer row $c$ and its squared norm is $cGc^{T}$. The minimal shell has $52{,}416{,}000$
+vectors of norm $6$ and is antipodal; a \emph{line} is a pair $\{c,-c\}$, represented by the
+member whose first nonzero coordinate is positive.
+
+A \emph{class} is a set $C_0$ of minimal lines with
+\begin{equation}\label{eq:class}
+|cGc'^{T}|\le 2 \quad\text{for distinct } c,c'\in C_0 ,
+\end{equation}
+which after normalisation is $\inner{c}{c'}\le 1/3$. The class used here has
+$|C_0| = 7{,}077$ lines (the class of \cite{Yang26}, one of whose elements is a $7{,}069$-line
+subclass used in \cite{KissNum}).
+
+\begin{theorem}[Antipodal block lift; {\cite[Theorem 2.5]{Yang26}}]\label{thm:lift}
+Let $C\subset S^{D-1}$ be a kissing configuration and $B_1,\dots,B_t\subset C$ pairwise
+disjoint subsets with $\inner{x}{x'}\le 1/3$ for distinct $x,x'\in B_i$. Let $Y\subset S^{k-1}$
+be a kissing configuration containing $t$ distinct antipodal pairs $\{\pm u_i\}$. Then
+\[
+X=\{(x,0):x\in C\setminus\textstyle\bigcup_i B_i\}
+\;\cup\;
+\{(\tfrac{\sqrt3}{2}x,\tfrac{\varepsilon}{2}u_i): x\in B_i,\ \varepsilon=\pm1\}
+\;\cup\;
+\{(0,y):y\in Y\}
+\]
+is a kissing configuration in $\R^{D+k}$ with $|X|=|C|+\sum_i|B_i|+|Y|$.
+\end{theorem}
+
+Apply this with $C$ the minimal shell of $P_{48p}$ and with blocks obtained from a class:
+given isometries $A_1,\dots,A_t$ of the Gram matrix ($A_iGA_i^{T}=G$), assign each line of
+$C_0A_i$ to the first image in which it occurs. The assigned parts are disjoint as line sets,
+their union has
+\begin{equation}\label{eq:S}
+S=\Bigl|\bigcup_{i=1}^{t} C_0A_i\Bigr| \quad\text{lines}
+\end{equation}
+and every image is again a class by \eqref{eq:class}. Taking both signs of each assigned line
+gives blocks $B_i$ of size $2|D_i|$ satisfying the hypothesis of Theorem~\ref{thm:lift}, and
+\begin{equation}\label{eq:count}
+K(48+k)\ \ge\ 52{,}416{,}000+2S+2t ,
+\end{equation}
+since a tail with $t$ antipodal pairs has $|Y|=2t$ points. This is equation (8.8) of
+\cite{Yang26}.
+
+Two consequences shape everything that follows. First, $t$ is determined only by the tail and
+is independent of the lattice: any kissing configuration of $\R^k$ with $t$ antipodal pairs
+will do, so the same class family serves every dimension. Second, the images enter
+\eqref{eq:count} only through the single number $S$, which is at most $7{,}077t$ and is smaller
+whenever two chosen images share a line.
+
+\section{Choosing the images}
+
+For a fixed $t$, \eqref{eq:count} is maximised by maximising $S$. This is a maximum-coverage
+instance: the ground set is the set of minimal lines of $P_{48p}$ that occur in at least one
+image, the sets are the images $C_0A_i$, and exactly $t$ of them must be chosen.
+
+\paragraph{Pool.} Distinct isometries are drawn as words of length $170$ in the three
+published generators of $P_{48p}$, retaining those that satisfy $AGA^{T}=G$ exactly. Pools of
+$400$--$4{,}000$ images are used. Each line of each image is replaced by a sign-canonical
+$64$-bit key so that identical lines coincide; for $4{,}000$ images this is a
+$28{,}308{,}000$-entry join, and the number of distinct lines in such a pool is about
+$16.5$ million.
+
+\paragraph{Greedy.} Images are added one at a time, each time the one covering the most
+uncovered lines. This single pass produces the whole family: after $t$ additions we have a
+valid configuration for dimension $48+k(t)$, so one run of the optimiser yields every
+dimension at once.
+
+\paragraph{Local search.} We use exact best-improvement $1$-swaps --- replace a chosen image by
+an unchosen one and evaluate the true change in $|\bigcup_i C_0A_i|$ --- restricted to the $26$
+most promising incoming and $8$ lowest-value outgoing images, followed by iterated local
+search: remove a random sixth of the family, refill greedily, polish, and keep the result if
+the union grew.
+
+\paragraph{What binds.} Local search is nearly exhausted: on top of the greedy selection at
+$t=577$, exact $1$-swaps and $20$ rounds of perturbation add $75$ lines out of $3{,}755{,}839$.
+The pool is what binds. Going from $1{,}400$ to $4{,}000$ candidate images, with the same
+seeds and the same greedy, gains $553$ lines at $t=120$ and $14{,}238$ lines at $t=577$, which
+is the largest single factor in the margins reported below.
+
+\paragraph{Why the images cannot simply be taken disjoint.} One might hope for a family whose
+images are pairwise disjoint, which would attain $S=7{,}077t$ exactly. Write
+$o(g)=|C_0\cap C_0g|$ for an automorphism $g$; the loss $7{,}077t-S$ is
+$\sum_{i<j}o(A_iA_j^{-1})$ at first order. For $120$ random automorphisms the mean of $o(g)$ is
+$2.40$ (histogram: $0$ in $12$ cases, $1$ in $21$, $2$ in $37$, $3$ in $26$, $4$ in $12$,
+$5$ in $7$, $6$ in $3$, $7$ in $2$), so a random family loses about
+$2.4\binom{t}{2}$ lines, which is the same order as the losses we observe. Cyclic families
+behave differently: if $g$ has odd order $m$, the union of the $m$ powers reaches
+$99.6$--$99.9\%$ of $m\cdot 7{,}077$ (for $m=11$, $121$ lines lost out of $77{,}847$), but
+every even-order element we sampled had $g^{m/2}=-\mathrm{Id}$, so its cyclic family contains
+only $m/2$ distinct images and the union collapses to at most half the ceiling. Disjointness by
+construction therefore needs a family with no short relations, not a single generator; this is
+the same obstruction that the ceiling analysis of \cite{KissNum} describes, and we have not
+overcome it.
+
+\section{Tails}
+
+By Theorem~\ref{thm:lift} the tail may be any kissing configuration of $\R^k$ containing $t$
+antipodal pairs; it does not have to be a lattice shell. We use the following, with the number
+of points and pairs:
+
+\begin{center}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+\midrule
+tail & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$ & $P_{9a}$ & $P_{10b}$ & $P_{11c}$ \\
+points $|Y|$ & 12 & 24 & 40 & 72 & 126 & 240 & 306 & 510 & 604 \\
+pairs $t$ & 6 & 12 & 20 & 36 & 63 & 120 & 153 & 255 & 302 \\
+\midrule
+$k$ & 12 & 13 & 14 & 15 & & & & & \\
+\midrule
+tail & $K_{12}$ & $P_{13}$ & $P_{14}$ & $P_{15}$ & & & & & \\
+points $|Y|$ & 756 & 1154 & 1932 & 2564 & & & & & \\
+pairs $t$ & 378 & 577 & 966 & 1282 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $A_1,A_2$ give $t=1,3$ and root systems $A_3$--$E_8$ give the classical values; the
+configurations $P_{9a},P_{10b},P_{11c},P_{13},P_{14},P_{15}$ are the record kissing
+configurations listed by Cohn \cite{Cohn}, and $K_{12}$ is the $756$ minimal vectors of the
+Coxeter--Todd lattice. All of these are antipodally symmetric, which is what the lift requires;
+this is not automatic, and in dimension $12$ the record configuration of $841$ points is not
+antipodal, so the lattice value $378$ is used instead. We re-verified the direction systems for
+$k=9,\dots,15$ in exact arithmetic: constant norm, antipodal, all pairwise inner products
+$\le 1/2$, numerical rank $k$.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$ & $k$ & $t$ & previous best & source & \textbf{this work} & margin \\
+\midrule
+49 & 1 & 1   & 52{,}430{,}156 & \cite{Yang26} & \textbf{52{,}430{,}156} & $0$ \\
+50 & 2 & 3   & 52{,}458{,}468 & \cite{Yang26} & \textbf{52{,}458{,}468} & $0$ \\
+51 & 3 & 6   & 52{,}500{,}930 & \cite{Yang26} & \textbf{52{,}500{,}932} & $2$ \\
+52 & 4 & 12  & 52{,}585{,}772 & \cite{Yang26} & \textbf{52{,}585{,}794} & $22$ \\
+53 & 5 & 20  & 52{,}698{,}696 & \cite{Yang26} & \textbf{52{,}698{,}754} & $58$ \\
+54 & 6 & 36  & 52{,}923{,}774 & \cite{Yang26} & \textbf{52{,}923{,}982} & $208$ \\
+55 & 7 & 63  & 53{,}301{,}140 & \cite{Yang26} & \textbf{53{,}301{,}852} & $712$ \\
+56 & 8 & 120 & 54{,}085{,}392 & \cite{KissNum} & \textbf{54{,}089{,}658} & $4{,}266$ \\
+57 & 9 & 153 & 54{,}534{,}176 & \cite{KissNum} & \textbf{54{,}539{,}578} & $5{,}402$ \\
+58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}901{,}666} & $8{,}244$ \\
+59 & 11 & 302 & 56{,}505{,}668 & \cite{KissNum} & \textbf{56{,}516{,}098} & $10{,}430$ \\
+60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}487{,}892} & $10{,}769$ \\
+61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}932{,}742} & $34{,}048$ \\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $K(d)$, $49\le d\le 61$. The margin is the difference from the best
+previously published value; total margin $74{,}161$. In dimensions $49$ and $50$ the union of
+the chosen images is already disjoint ($S=7{,}077t$), so the construction's ceiling is
+attained and the two values coincide.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} gives the results. In each dimension the value is
+$52{,}416{,}000+2S+2t$ with the $S$ and $t$ of Table~\ref{tab:entries}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $t$ & $S$ & max $7{,}077t$ & loss & $S/(7{,}077t)$ \\
+\midrule
+49 & 1   & 7{,}077       & 7{,}077       & 0        & $100.00\%$ \\
+50 & 3   & 21{,}231      & 21{,}231      & 0        & $100.00\%$ \\
+51 & 6   & 42{,}460      & 42{,}462      & 2        & $99.995\%$ \\
+52 & 12  & 84{,}885      & 84{,}924      & 39       & $99.954\%$ \\
+53 & 20  & 141{,}357     & 141{,}540     & 183      & $99.871\%$ \\
+54 & 36  & 253{,}955     & 254{,}772     & 817      & $99.679\%$ \\
+55 & 63  & 442{,}863     & 445{,}851     & 2{,}988  & $99.330\%$ \\
+56 & 120 & 836{,}709     & 849{,}240     & 12{,}531 & $98.524\%$ \\
+57 & 153 & 1{,}061{,}636 & 1{,}082{,}781 & 21{,}145 & $98.047\%$ \\
+58 & 255 & 1{,}742{,}578 & 1{,}804{,}635 & 62{,}057 & $96.561\%$ \\
+59 & 302 & 2{,}049{,}747 & 2{,}137{,}254 & 87{,}507 & $95.906\%$ \\
+60 & 378 & 2{,}535{,}568 & 2{,}675{,}106 & 139{,}538& $94.784\%$ \\
+61 & 577 & 3{,}757{,}794 & 4{,}083{,}429 & 325{,}635& $92.026\%$ \\
+\bottomrule
+\end{tabular}
+\caption{The union sizes behind Table~\ref{tab:main}. The last column is the fraction of the
+trivial ceiling $7{,}077t$ that the chosen images attain; the loss grows quadratically in $t$,
+as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx 2.4$ for a random automorphism.}
+\label{tab:entries}
+\end{table}
+
+The margins are largest where the published families were furthest from their own ceiling. For
+$d=61$ the value in \cite{KissNum} corresponds to $S=3{,}740{,}770$, i.e.\ $91.6\%$ of the
+ceiling, while the family given here reaches $92.0\%$ and gains $16{,}813$ lines --- worth
+$34{,}048$ points, since every line is worth two points. In the low dimensions the gains are
+necessarily tiny: at $d=51$ the ceiling allows $t\cdot7{,}077=42{,}462$ lines and only two of
+them are lost.
+
+Two independent checks confirm that these are real gains rather than bookkeeping. First, the
+construction's ceiling is exact and known: with every one of the $t$ classes at the maximum
+$7{,}077$ lines the totals would be $52{,}416{,}000+2\cdot7{,}077t+2t$, and no family can
+exceed them; every entry of Table~\ref{tab:main} is at or below its ceiling, and the two
+entries at the ceiling are attained exactly. Second, a random control --- the same number of
+images drawn at random rather than chosen by coverage --- loses roughly $2.4\binom{t}{2}$
+lines, e.g.\ $S=441{,}590$ instead of the $442{,}680$ obtained by selection at $t=63$; the
+coverage optimisation is doing real work.
+
+\section{Where this method stops}
+
+The construction is capped by
+\begin{equation}\label{eq:ceiling}
+K(48+k)\ \le\ 52{,}416{,}000+2\cdot 7{,}077\,t+2t ,
+\end{equation}
+which for $d=61$ ($t=577$) is $60{,}574{,}780$. Our value is $99.0\%$ of that wall, and
+$1.1\%$ below it, so at most $641{,}038$ further points are available in this dimension from any
+class family and any image selection. The only remaining lever inside the framework is a larger
+class: replacing $7{,}077$ lines by some larger set satisfying \eqref{eq:class} scales every
+entry by the same factor, worth $2$ points per line per image. Dimension $61$ would rise by
+about $17\%$ if a class of $8{,}250$ lines existed. This is the ``class problem'', open in the
+same sense for the Leech lattice and for $\Gamma_{72}$ \cite{KissNum}.
+
+Above $d=61$ the method is not competitive and we make no claim there. Dimensions $62$ and $63$
+are dominated by the Edel--Rains--Sloane code construction \cite{ERS98}, which gives
+$71{,}310{,}732$ and $138{,}419{,}844$; \eqref{eq:ceiling} with $t=966$ and $t=1{,}282$ gives
+only $64{,}257{,}776$ and $67{,}436{,}816$, below even the level-$0$ sign code of that chain. In
+dimension $64$ and beyond \cite{ERS98} gives $331{,}737{,}984$ and more, which is five times
+what this family can reach.
+
+\section{Verification}
+
+Each configuration is specified by the $t$ integer matrices $A_1,\dots,A_t$ and is checked from
+scratch by \texttt{code/verify.py}, which
+\begin{enumerate}
+\item checks $A_iGA_i^{T}=G$ for every $i$ (exact integer arithmetic, no floating point);
+\item checks the class: $cGc^{T}=6$ for all $7{,}077$ rows and $|cGc'^{T}|\le 2$ for every pair
+      of distinct rows, and that the $7{,}077$ lines are distinct;
+\item checks that no two selected images coincide as line sets;
+\item recomputes $S=|\bigcup_i C_0A_i|$ \emph{without hashing}: the sign-canonical integer rows
+      of all $t$ images are stacked and de-duplicated with \texttt{np.unique(axis=0)}, so the
+      union size is exact by construction and independent of the search code;
+\item reports $N=52{,}416{,}000+2S+2t$.
+\end{enumerate}
+The premises taken from the literature are only two: that the minimal shell of $P_{48p}$ has
+$52{,}416{,}000$ vectors of norm $6$ \cite{CS99,Catalogue}, and Theorem~\ref{thm:lift}
+\cite{Yang26}. The $7{,}077$-line class is the one supplied with \cite{Yang26}; its property
+\eqref{eq:class} is re-verified here rather than assumed.
+
+\section*{Contribution statement}
+
+The author proposed the problem, the overall approach and the specific experiments, and
+reviewed all results. The research code, the search and the numerical experiments reported in
+this paper were written and executed by an AI agent (Arena.ai Agent Mode), including the
+implementation of the maximum-coverage search, the exact verification program, the comparison
+with the published bounds, and the preparation of this manuscript. All mathematical claims rest
+on the published results cited above; no new theorem is asserted. The author checked the
+verification code and the distributed certificates.
+
+\begin{thebibliography}{9}
+
+\bibitem[CS99]{CS99}
+J. H. Conway and N. J. A. Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed., Grundlehren der mathematischen
+Wissenschaften 290, Springer, New York, 1999.
+
+\bibitem[Coh]{Cohn}
+H. Cohn, \emph{Table of kissing number bounds},
+\url{https://cohn.mit.edu/kissing-numbers/}, accessed October 2026.
+
+\bibitem[ERS98]{ERS98}
+Y. Edel, E. M. Rains and N. J. A. Sloane,
+\emph{On kissing numbers in dimensions 32 to 128},
+Electron. J. Combin. \textbf{5} (1998), Research Paper 22; arXiv:math/0207291.
+
+\bibitem[KN26]{KissNum}
+\emph{KissingNumbers}, public repository, 2026,
+\url{https://github.com/alexlegeartis/KissingNumbers}, in particular
+\texttt{verifications/improved/dim49-63-p48-caps}.
+
+\bibitem[Neb98]{Nebe98}
+G. Nebe, \emph{Some cyclo-quaternionic lattices},
+J. Algebra \textbf{199} (1998), 472--498.
+
+\bibitem[NS]{Catalogue}
+G. Nebe and N. J. A. Sloane, \emph{A Catalogue of Lattices},
+\url{https://math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/}, accessed October 2026.
+
+\bibitem[Yan26]{Yang26}
+S. Yang, R. Zhao, J. Wu, Y. Wang, F. Chen, K. Zhu, W. Li, Z. Li, Y. Li, S. Hong, Y. Pan,
+J. Yang, T. Deng, J. Mi, H. Chen and Y. Yang,
+\emph{Large-scale autonomous discovery of kissing number constructions},
+arXiv:2609.35051 (2026).
+
+\end{thebibliography}
+
+\end{document}

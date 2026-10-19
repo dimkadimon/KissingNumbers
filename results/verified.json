@@ -1,0 +1,15 @@
+{
+ "1": {"t": 1, "S": 7077, "loss": 0, "N": 52430156, "family": "families/family_t640.npz"},
+ "3": {"t": 3, "S": 21231, "loss": 0, "N": 52458468, "family": "families/family_t640.npz"},
+ "6": {"t": 6, "S": 42460, "loss": 2, "N": 52500932, "family": "families/family_t640.npz"},
+ "12": {"t": 12, "S": 84885, "loss": 39, "N": 52585794, "family": "families/family_t640.npz"},
+ "20": {"t": 20, "S": 141357, "loss": 183, "N": 52698754, "family": "families/family_t640.npz"},
+ "36": {"t": 36, "S": 253955, "loss": 817, "N": 52923982, "family": "families/family_t640.npz"},
+ "63": {"t": 63, "S": 442863, "loss": 2988, "N": 53301852, "family": "families/family_t640.npz"},
+ "120": {"t": 120, "S": 836709, "loss": 12531, "N": 54089658, "family": "families/family_t640.npz"},
+ "153": {"t": 153, "S": 1061636, "loss": 21145, "N": 54539578, "family": "families/family_t640.npz"},
+ "255": {"t": 255, "S": 1742578, "loss": 62057, "N": 55901666, "family": "families/family_t640.npz"},
+ "302": {"t": 302, "S": 2049747, "loss": 87507, "N": 56516098, "family": "families/family_t302.npz"},
+ "378": {"t": 378, "S": 2535568, "loss": 139538, "N": 57487892, "family": "families/family_t640.npz"},
+ "577": {"t": 577, "S": 3757794, "loss": 325635, "N": 59932742, "family": "families/family_t577.npz"}
+}

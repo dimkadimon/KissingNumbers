@@ -1,0 +1,6 @@
+# the 7,077-line class is third-party supplementary data; fetch it with
+#   python code/fetch_data.py
+data/external/class_p48_7077.npy
+__pycache__/
+*.pyc
+.venv/

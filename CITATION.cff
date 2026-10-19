@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Improved lower bounds for the kissing number in dimensions 49 to 61"
+authors:
+  - family-names: Kamenetsky
+    given-names: Dmitry
+date-released: 2026-10-19
+license: MIT
+url: "https://github.com/dimkadimon/KissingNumbers"
