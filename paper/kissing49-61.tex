@@ -28,18 +28,18 @@
 \begin{abstract}
 We give explicit kissing configurations in $\R^d$ for every $d=49,\dots,61$. The lower bound
 is improved over the best previously published value in all thirteen dimensions, by margins
-from $10$ to $44{,}400$ points and by $105{,}643$ points in total. The configurations are
+from $62$ to $69{,}302$ points and by $195{,}489$ points in total. The configurations are
 obtained from the antipodal block lift of Yang et al.\ applied to the $52{,}416{,}000$-point
-minimal shell of the extremal even unimodular lattice $P_{48p}$, using a class of $7{,}082$
+minimal shell of the extremal even unimodular lattice $P_{48p}$, using a class of $7{,}108$
 minimal lines and, in each dimension, a kissing configuration of $\R^k$ ($k\le 15$) with the
 largest available number of antipodal pairs. Two ingredients are new. The published class of
-$7{,}077$ lines is enlarged to $7{,}082$ by a local search for exchanges; and the point count,
-which equals $52{,}416{,}000+2S+2t$ with $t$ the number of antipodal pairs and $S$ the size of
-the \emph{union} of $t$ isometric images of the class, is maximised as a maximum-coverage
-problem by greedy search with iterated local search over pools of $4{,}000$ automorphic
-images, reaching $92$--$100\%$ of the trivial bound $7{,}082t$. All results are verified in
-exact integer arithmetic, and the certificates are distributed with the code.
-Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
+$7{,}077$ lines is grown to $7{,}108$ by local search, in two stages, without ever deleting a
+line; and the point count, which equals $52{,}416{,}000+2S+2t$ with $t$ the number of
+antipodal pairs and $S$ the size of the \emph{union} of $t$ isometric images of the class, is
+maximised as a maximum-coverage problem by greedy search with iterated local search over pools
+of $4{,}000$ automorphic images, reaching $92$--$100\%$ of the trivial bound $7{,}108t$. All
+results are verified in exact integer arithmetic, and the certificates are distributed with the
+code. Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
 \end{abstract}
 
 \section{Introduction}
@@ -71,13 +71,11 @@ formalise this as a maximum-coverage problem, solve it with a greedy pass follow
 $1$-swap local search and iterated local search over pools of up to $4{,}000$ images, and
 obtain an improvement in every dimension $49$--$61$.
 
-A second, smaller lever points in the same direction. Every line of the class is worth
+A second lever points in the same direction. Every line of the class is worth
 $2t$ points in dimension $48+k$, so enlarging the class by one line improves all thirteen
-bounds at once. Section~
-ef{sec:class} describes a local search that augments the published
-class of $7{,}077$ lines to $7{,}082$ lines; the images of
-Section~
-ef{sec:images} are then re-optimised for the enlarged class.
+bounds at once. Section~\ref{sec:class} describes two local searches that grow
+the published class of $7{,}077$ lines to $7{,}108$ lines, adding lines only; the images of
+Section~\ref{sec:images} are then re-optimised for the enlarged class.
 
 \section{The lift and the count}
 
@@ -93,9 +91,9 @@ A \emph{class} is a set $C_0$ of minimal lines with
 |cGc'^{T}|\le 2 \quad\text{for distinct } c,c'\in C_0 ,
 \end{equation}
 which after normalisation is $\inner{c}{c'}\le 1/3$. The class used here has
-$|C_0| = 7{,}082$ lines: it is obtained in Section~\ref{sec:class} from the $7{,}077$-line
+$|C_0| = 7{,}108$ lines: it is obtained in Section~\ref{sec:class} from the $7{,}077$-line
 class of \cite{Yang26} (one of whose elements is a $7{,}069$-line subclass used in
-\cite{KissNum}) by adding five lines and deleting none.
+\cite{KissNum}) by adding $31$ lines and deleting none.
 
 \begin{theorem}[Antipodal block lift; {\cite[Theorem 2.5]{Yang26}}]\label{thm:lift}
 Let $C\subset S^{D-1}$ be a kissing configuration and $B_1,\dots,B_t\subset C$ pairwise
@@ -138,35 +136,49 @@ worth two more points per image, that is $2t$ points in dimension $48+k$.
 Fix the class problem: find as many minimal lines of $P_{48p}$ as possible with
 \eqref{eq:class}. Two lines conflict when $|cGc'^T|>2$; a class is an independent set in the
 conflict graph on the minimal lines, and the published class of $7{,}077$ lines is one such
-set. Enlarging it is the only lever that scales every dimension at once.
+set. Enlarging it is the only lever that scales every dimension at once, one added line being
+worth $2t$ points in dimension $48+k$. We use two searches in sequence, both of which only add
+lines.
 
-\paragraph{Candidates.} A line that conflicts with few class lines can enter the class if
-those few conflicts leave. We draw a pool of $20$ random isometric images of the class --- about
-$1.4\cdot10^{5}$ distinct lines --- and count, for every pool line, its conflicts against the
-whole class. The distribution is sharply concentrated: over $141{,}140$ pool lines, $57$ lines
-conflict with exactly one class line, $105$ with two, $431$ with three, $1{,}478$ with four,
-$3{,}619$ with five, and the median is ten. Only lines with at most five conflicts are kept, so
-the exchange problem below stays small.
+\paragraph{Stage 1: conflict-filtered exchanges.} A line that conflicts with few class lines
+can enter the class if those few conflicts leave. We draw a pool of $20$ random isometric images
+of the class --- about $1.4\cdot10^{5}$ distinct lines --- and count, for every pool line, its
+conflicts against the whole class. The distribution is sharply concentrated: over $141{,}140$
+pool lines, $57$ lines conflict with exactly one class line, $105$ with two, $431$ with three,
+$1{,}478$ with four, $3{,}619$ with five, and the median is ten. Only lines with at most five
+conflicts are kept, which keeps the exchange problem small: if $R$ is the set of class lines hit
+by the kept candidates and $A$ an independent set among them, then $(C_0\setminus R)\cup A$ is
+again a class, and it is larger exactly when $|A|>|R|$. We solve this induced
+maximum-independent-set instance by iterated local search --- delete $k\le6$ random lines of the
+current solution, refill greedily --- and rebuild the pool around each improved class. Six
+passes give $7{,}082$ lines.
 
-\paragraph{Exchanges.} Let $R\subset C_0$ be the class lines hit by the kept candidates and
-$A$ an independent set among them. Then $(C_0\setminus R)\cup A$ is again a class, and it is
-larger exactly when $|A|>|R|$. We solve this induced maximum-independent-set instance by
-iterated local search: repeatedly delete $k\le 6$ random lines of the current solution and
-refill greedily with conflict-free candidates, keeping the best solution found. One pass of
-this kind adds one or two lines; the pool, the conflict counts and the graph are then rebuilt
-around the enlarged class and the process repeats.
+\paragraph{Stage 2: streamed tightness search.} The second search works with the
+\emph{tightness} of a candidate, its number of conflicts with the current class. Each batch
+draws $20$ new automorphisms and forms all images of the current class lines; only candidates
+with tightness at most $2$ are kept, which bounds memory while retaining the useful ones. On
+that restricted candidate set the search maintains the tightness of every candidate
+incrementally as lines enter and leave the solution, and repeatedly applies
+\begin{itemize}
+\item free adds, for candidates of tightness $0$;
+\item $(1,2)$-swaps: two candidates of tightness $1$, conflicting with the same single class
+      line, are compatible with each other, and replacing that line by the pair gains one;
+\item random $(1,1)$-swaps on tightness-$1$ candidates, as plateau moves that move the solution
+      between classes of equal size.
+\end{itemize}
+Fifty batches give $7{,}108$ lines.
 
-\paragraph{Result.} Six passes give a class of $7{,}082$ lines, a strict superset of the
-published one (five lines added, none deleted), again exactly checked: norm $cGc^{T}=6$,
-$|cGc'^{T}|\le 2$ for all $5\cdot10^{7}$ pairs, and distinct lines. The five new lines are worth
-$2t$ points each in dimension $48+k$, that is $3{,}852$ points summed over the thirteen
-dimensions of this paper, before overlap losses.
+\paragraph{Result.} The final class is a strict superset of the published one: $31$ lines
+added, none deleted, giving $7{,}108 = 7{,}077+31$ lines. It is verified exactly --- norm
+$cGc^{T}=6$, $|cGc'^{T}|\le 2$ for all $5\cdot10^{7}$ pairs, distinct lines --- and the
+$31$ new lines are worth up to $31\cdot2t$ points in dimension $48+k$, that is $119{,}412$
+points summed over the thirteen dimensions of this paper, before overlap losses.
 
-This is a hill climb from a known solution and we make no claim of maximality. The conflict
-statistics explain why the naive alternative --- drop some lines at random and refill --- does
-not work: a random pool line conflicts with about ten class lines, so removing a handful of
-lines frees almost no candidate, and removing enough to help destroys the structured part of
-the class faster than refilling can restore it.
+Neither search is a certificate of maximality; both are hill climbs from a known solution. The
+conflict statistics explain why the naive alternative --- drop some lines at random and refill
+--- does not work: a random pool line conflicts with about ten class lines, so removing a
+handful of lines frees almost no candidate, while removing enough to help destroys the
+structured part of the class faster than refilling can restore it.
 
 \section{Choosing the images}\label{sec:images}
 
@@ -193,11 +205,11 @@ most promising incoming and $8$ lowest-value outgoing images, followed by iterat
 search: remove a random sixth of the family, refill greedily, polish, and keep the result if
 the union grew.
 
-\paragraph{What binds.} The pool binds, not the local search. Starting from the family of
-\cite{KissNum} on the enlarged class and running the coverage search on top of it gains
-$5{,}505$ lines at $t=577$ ($S=3{,}757{,}465$ for the seeded family alone, $3{,}762{,}970$
-after optimisation); the greedy pass with exact $1$-swaps supplies about $3{,}900$ of the
-$5{,}505$ and the $20$ rounds of perturbation the remaining $1{,}500$.
+\paragraph{What binds.} The pool binds, not the local search. On the $7{,}108$-line class the
+search reaches $S=3{,}775{,}421$ at $t=577$, i.e.\ $92.05\%$ of $|C_0|t$; the small-$t$ entries
+sit at $99.95\%$ or above, where $1$-swaps alone close everything that is left. Starting the
+search from an existing family and adding $4{,}000$ fresh images moves $S$ by thousands of
+lines, whereas local search on a fixed pool moves it by tens.
 
 \paragraph{Why the images cannot simply be taken disjoint.} One might hope for a family whose
 images are pairwise disjoint, which would attain $S=|C_0|t$ exactly. Write
@@ -229,22 +241,22 @@ tail & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$ & $P_{9a}$ & $P_{10b}$ & $P
 points $|Y|$ & 12 & 24 & 40 & 72 & 126 & 240 & 306 & 510 & 604 \\
 pairs $t$ & 6 & 12 & 20 & 36 & 63 & 120 & 153 & 255 & 302 \\
 \midrule
-$k$ & 12 & 13 & 14 & 15 & & & & & \\
+$k$ & 12 & 13 & & & & & & & \\
 \midrule
-tail & $K_{12}$ & $P_{13}$ & $P_{14}$ & $P_{15}$ & & & & & \\
-points $|Y|$ & 756 & 1154 & 1932 & 2564 & & & & & \\
-pairs $t$ & 378 & 577 & 966 & 1282 & & & & & \\
+tail & $K_{12}$ & $P_{13}$ & & & & & & & \\
+points $|Y|$ & 756 & 1154 & & & & & & & \\
+pairs $t$ & 378 & 577 & & & & & & & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Here $A_1,A_2$ give $t=1,3$ and root systems $A_3$--$E_8$ give the classical values; the
-configurations $P_{9a},P_{10b},P_{11c},P_{13},P_{14},P_{15}$ are the record kissing
-configurations listed by Cohn \cite{Cohn}, and $K_{12}$ is the $756$ minimal vectors of the
+configurations $P_{9a},P_{10b},P_{11c},P_{13}$ are the record kissing configurations listed by
+Cohn \cite{Cohn}, and $K_{12}$ is the $756$ minimal vectors of the
 Coxeter--Todd lattice. All of these are antipodally symmetric, which is what the lift requires;
 this is not automatic, and in dimension $12$ the record configuration of $841$ points is not
 antipodal, so the lattice value $378$ is used instead. We re-verified the direction systems for
-$k=9,\dots,15$ in exact arithmetic: constant norm, antipodal, all pairwise inner products
+$k=9,\dots,13$ in exact arithmetic: constant norm, antipodal, all pairwise inner products
 $\le 1/2$, numerical rank $k$.
 
 \section{Results}
@@ -256,25 +268,24 @@ $\le 1/2$, numerical rank $k$.
 \toprule
 $d$ & $k$ & $t$ & previous best & source & \textbf{this work} & margin \\
 \midrule
-49 & 1 & 1   & 52{,}430{,}156 & \cite{Yang26} & \textbf{52{,}430{,}166} & $10$ \\
-50 & 2 & 3   & 52{,}458{,}468 & \cite{Yang26} & \textbf{52{,}458{,}498} & $30$ \\
-51 & 3 & 6   & 52{,}500{,}930 & \cite{Yang26} & \textbf{52{,}500{,}992} & $62$ \\
-52 & 4 & 12  & 52{,}585{,}772 & \cite{Yang26} & \textbf{52{,}585{,}916} & $144$ \\
-53 & 5 & 20  & 52{,}698{,}696 & \cite{Yang26} & \textbf{52{,}698{,}960} & $264$ \\
-54 & 6 & 36  & 52{,}923{,}774 & \cite{Yang26} & \textbf{52{,}924{,}390} & $616$ \\
-55 & 7 & 63  & 53{,}301{,}140 & \cite{Yang26} & \textbf{53{,}302{,}554} & $1{,}414$ \\
-56 & 8 & 120 & 54{,}085{,}392 & \cite{KissNum} & \textbf{54{,}091{,}260} & $5{,}868$ \\
-57 & 9 & 153 & 54{,}534{,}176 & \cite{KissNum} & \textbf{54{,}541{,}902} & $7{,}726$ \\
-58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}906{,}248} & $12{,}826$ \\
-59 & 11 & 302 & 56{,}505{,}668 & \cite{KissNum} & \textbf{56{,}520{,}630} & $14{,}962$ \\
-60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}494{,}444} & $17{,}321$ \\
-61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}943{,}094} & $44{,}400$ \\
+49 & 1 & 1   & 52{,}430{,}156 & \cite{Yang26} & \textbf{52{,}430{,}218} & $62$ \\
+50 & 2 & 3   & 52{,}458{,}468 & \cite{Yang26} & \textbf{52{,}458{,}654} & $186$ \\
+51 & 3 & 6   & 52{,}500{,}930 & \cite{Yang26} & \textbf{52{,}501{,}304} & $374$ \\
+52 & 4 & 12  & 52{,}585{,}772 & \cite{Yang26} & \textbf{52{,}586{,}538} & $766$ \\
+53 & 5 & 20  & 52{,}698{,}696 & \cite{Yang26} & \textbf{52{,}699{,}996} & $1{,}300$ \\
+54 & 6 & 36  & 52{,}923{,}774 & \cite{Yang26} & \textbf{52{,}926{,}236} & $2{,}462$ \\
+55 & 7 & 63  & 53{,}301{,}140 & \cite{Yang26} & \textbf{53{,}305{,}764} & $4{,}624$ \\
+56 & 8 & 120 & 54{,}085{,}392 & \cite{KissNum} & \textbf{54{,}097{,}280} & $11{,}888$ \\
+57 & 9 & 153 & 54{,}534{,}176 & \cite{KissNum} & \textbf{54{,}549{,}456} & $15{,}280$ \\
+58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}918{,}562} & $25{,}140$ \\
+59 & 11 & 302 & 56{,}505{,}668 & \cite{KissNum} & \textbf{56{,}535{,}014} & $29{,}346$ \\
+60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}511{,}882} & $34{,}759$ \\
+61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}967{,}996} & $69{,}302$ \\
 \bottomrule
 \end{tabular}
 \caption{Lower bounds for $K(d)$, $49\le d\le 61$. The margin is the difference from the best
-previously published value; total margin $105{,}643$. In dimensions $49$ and $50$ the images
-happen to be pairwise disjoint ($S=7{,}082t$), so the ceiling of the construction is attained
-exactly.}
+previously published value; total margin $195{,}489$. In dimensions $49$ and $50$ the images happen to be
+pairwise disjoint ($S=7{,}108t$), so the ceiling of the construction is attained exactly.}
 \label{tab:main}
 \end{table}
 
@@ -286,54 +297,56 @@ $52{,}416{,}000+2S+2t$ with the $S$ and $t$ of Table~\ref{tab:entries}.
 \small
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$d$ & $t$ & $S$ & max $7{,}082t$ & loss & $S/(7{,}082t)$ \\
+$d$ & $t$ & $S$ & max $7{,}108t$ & loss & $S/(7{,}108t)$ \\
 \midrule
-49 & 1   & 7{,}082       & 7{,}082       & 0        & $100.00\%$ \\
-50 & 3   & 21{,}246      & 21{,}246      & 0        & $100.00\%$ \\
-51 & 6   & 42{,}490      & 42{,}492      & 2        & $99.995\%$ \\
-52 & 12  & 84{,}946      & 84{,}984      & 38       & $99.955\%$ \\
-53 & 20  & 141{,}460     & 141{,}640     & 180      & $99.873\%$ \\
-54 & 36  & 254{,}159     & 254{,}952     & 793      & $99.689\%$ \\
-55 & 63  & 443{,}214     & 446{,}166     & 2{,}952  & $99.338\%$ \\
-56 & 120 & 837{,}510     & 849{,}840     & 12{,}330 & $98.549\%$ \\
-57 & 153 & 1{,}062{,}798 & 1{,}083{,}546 & 20{,}748 & $98.085\%$ \\
-58 & 255 & 1{,}744{,}869 & 1{,}805{,}910 & 61{,}041 & $96.620\%$ \\
-59 & 302 & 2{,}052{,}013 & 2{,}138{,}764 & 86{,}751 & $95.944\%$ \\
-60 & 378 & 2{,}538{,}844 & 2{,}676{,}996 & 138{,}152& $94.839\%$ \\
-61 & 577 & 3{,}762{,}970 & 4{,}086{,}314 & 323{,}344& $92.087\%$ \\
+49 & 1   & 7{,}108       & 7{,}108       & 0        & $100.00\%$ \\
+50 & 3   & 21{,}324      & 21{,}324      & 0        & $100.00\%$ \\
+51 & 6   & 42{,}646      & 42{,}648      & 2        & $99.995\%$ \\
+52 & 12  & 85{,}257      & 85{,}296      & 39       & $99.954\%$ \\
+53 & 20  & 141{,}978     & 142{,}160     & 182      & $99.872\%$ \\
+54 & 36  & 255{,}082     & 255{,}888     & 806      & $99.685\%$ \\
+55 & 63  & 444{,}819     & 447{,}804     & 2{,}985  & $99.333\%$ \\
+56 & 120 & 840{,}520     & 852{,}960     & 12{,}440 & $98.542\%$ \\
+57 & 153 & 1{,}066{,}575 & 1{,}087{,}524 & 20{,}949 & $98.074\%$ \\
+58 & 255 & 1{,}751{,}026 & 1{,}812{,}540 & 61{,}514 & $96.606\%$ \\
+59 & 302 & 2{,}059{,}205 & 2{,}146{,}616 & 87{,}411 & $95.928\%$ \\
+60 & 378 & 2{,}547{,}563 & 2{,}686{,}824 & 139{,}261& $94.817\%$ \\
+61 & 577 & 3{,}775{,}421 & 4{,}101{,}316 & 325{,}895& $92.054\%$ \\
 \bottomrule
 \end{tabular}
 \caption{The union sizes behind Table~\ref{tab:main}. The last column is the fraction of the
-trivial ceiling $7{,}082t$ that the chosen images attain; the loss grows quadratically in $t$,
+trivial ceiling $7{,}108t$ that the chosen images attain; the loss grows quadratically in $t$,
 as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx 2.4$ for a random automorphism.}
 \label{tab:entries}
 \end{table}
 
 The margins are largest where the published families were furthest from their own ceiling. For
 $d=61$ the value in \cite{KissNum} corresponds to $S=3{,}740{,}770$, i.e.\ $91.6\%$ of
-$7{,}077t$, while the family given here reaches $92.1\%$ of $7{,}082t$ and gains $22{,}200$
-lines --- worth $44{,}400$ points, since every line is worth two points. In the low dimensions
-the gains are necessarily tiny: at $d=51$ the ceiling allows $t\cdot7{,}082=42{,}492$ lines and
-only two of them are lost; at $d=49,50$ nothing is lost and only the five new class lines
-separate the two columns.
+$7{,}077t$, while the family given here reaches $92.05\%$ of $7{,}108t$ and gains $34{,}651$
+lines --- worth $69{,}302$ points, since every line is worth two points. Of those, at most
+$31\cdot2\cdot577 = 35{,}774$ can be attributed to the $31$ new class lines, so at least
+$16{,}764$ come from the image selection alone. Not all of the class gain survives: at small
+$t$ the ceiling $7{,}108t$ is where the family already sits, and the measured gain there is
+below the $62t$ that $31$ new lines are nominally worth. In the low dimensions the gains are necessarily
+tiny: at $d=51$ the ceiling allows $t\cdot7{,}108=42{,}648$ lines and only two of them are lost;
+at $d=49,50$ nothing is lost, so the whole margin there is the class growth.
 
 Two independent checks confirm that these are real gains rather than bookkeeping. First, the
 ceiling of the construction is exact and known: with every one of the $t$ classes at the maximum
-$7{,}082$ lines the totals would be $52{,}416{,}000+2\cdot7{,}082t+2t$, and no family can
+$7{,}108$ lines the totals would be $52{,}416{,}000+2\cdot7{,}108t+2t$, and no family can
 exceed them; every entry of Table~\ref{tab:main} is at or below its ceiling, and the two
 entries at the ceiling are attained exactly. Second, a random control --- the same number of
 images drawn at random rather than chosen by coverage --- loses roughly $2.4\binom{t}{2}$
 lines, since the mean of $o(g)$ over random automorphisms is $2.40$; at $t=577$ that is of the
-order of $4\cdot10^{5}$ lines, more than the $323{,}344$ lost by the optimised family. The
+order of $4\cdot10^{5}$ lines, more than the $325{,}895$ lost by the optimised family. The
 coverage optimisation, and the class growth behind it, are doing real work.
-
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_comparison.png}
 \caption{Left: the bounds of Table~\ref{tab:main} against the previous best published value and
 against the ceilings $52{,}416{,}000+2\,|C_0|\,t+2t$ of \eqref{eq:ceiling} for $|C_0|=7{,}077$
-and $|C_0|=7{,}082$. Right: the margin in each dimension; total $105{,}643$ points.}
+and $|C_0|=7{,}108$. Right: the margin in each dimension; total $195{,}489$ points.}
 \label{fig:main}
 \end{figure}
 
@@ -343,18 +356,20 @@ The construction is capped by
 \begin{equation}\label{eq:ceiling}
 K(48+k)\ \le\ 52{,}416{,}000+2\,|C_0|\,t+2t ,
 \end{equation}
-which for $|C_0|=7{,}082$ and $d=61$ ($t=577$) is $60{,}589{,}782$. Our value is $98.9\%$ of
-that wall, so at most $646{,}688$ further points are available in this dimension from any image
+which for $|C_0|=7{,}108$ and $d=61$ ($t=577$) is $60{,}619{,}786$. Our value is $98.9\%$ of
+that wall, so at most $651{,}790$ further points are available in this dimension from any image
 selection. Note that the wall moves with the class: the ceiling quoted in \cite{KissNum} for
 $d=61$ is $60{,}574{,}780$, which is \eqref{eq:ceiling} with $7{,}077$ lines. Every line found
-by the search of Section~\ref{sec:class} raises the ceiling by $2t$; a class of $8{,}250$ lines
-would put $d=61$ above $60{,}8$ million. This is the ``class problem'', open in the same sense
-for the Leech lattice and for $\Gamma_{72}$ \cite{KissNum}.
+by the searches of Section~\ref{sec:class} raises the ceiling by $2t$; the $31$ lines we found
+are already worth $35{,}774$ points there, and a class of $8{,}250$ lines would put $d=61$ above
+$61.9$ million. This is the ``class problem'', open in the same sense for the Leech lattice and
+for $\Gamma_{72}$ \cite{KissNum}.
 
 Above $d=61$ the method is not competitive and we make no claim there. Dimensions $62$ and $63$
 are dominated by the Edel--Rains--Sloane code construction \cite{ERS98}, which gives
-$71{,}310{,}732$ and $138{,}419{,}844$; \eqref{eq:ceiling} with $t=966$ and $t=1{,}282$ gives
-only $66{,}100{,}356$ and $70{,}576{,}812$, below even the level-$0$ sign code of that chain. In
+$71{,}310{,}732$ and $138{,}419{,}844$; \eqref{eq:ceiling} with the largest antipodal tails
+there, $t=966$ and $t=1{,}282$ \cite{Cohn}, gives
+only $66{,}150{,}588$ and $70{,}643{,}476$, below even the level-$0$ sign code of that chain. In
 dimension $64$ and beyond \cite{ERS98} gives $331{,}737{,}984$ and more, which is five times
 what this family can reach.
 
@@ -364,9 +379,9 @@ Each configuration is specified by the $t$ integer matrices $A_1,\dots,A_t$ and 
 scratch by \texttt{code/verify.py}, which
 \begin{enumerate}
 \item checks $A_iGA_i^{T}=G$ for every $i$ (exact integer arithmetic, no floating point);
-\item applies \texttt{data/class\_patch.json} to the published class, which adds five lines and
-      deletes none, and checks the resulting class: $cGc^{T}=6$ for all $7{,}082$ rows and
-      $|cGc'^{T}|\le 2$ for every pair of distinct rows, and that the $7{,}082$ lines are
+\item applies \texttt{data/class\_patch.json} to the published class, which adds $31$ lines and
+      deletes none, and checks the resulting class: $cGc^{T}=6$ for all $7{,}108$ rows and
+      $|cGc'^{T}|\le 2$ for every pair of distinct rows, and that the $7{,}108$ lines are
       distinct;
 \item checks that no two selected images coincide as line sets;
 \item recomputes $S=|\bigcup_i C_0A_i|$ \emph{without hashing}: the sign-canonical integer rows
@@ -376,16 +391,16 @@ scratch by \texttt{code/verify.py}, which
 \end{enumerate}
 The premises taken from the literature are only two: that the minimal shell of $P_{48p}$ has
 $52{,}416{,}000$ vectors of norm $6$ \cite{CS99,Catalogue}, and Theorem~\ref{thm:lift}
-\cite{Yang26}. The $7{,}077$-line class is the one supplied with \cite{Yang26}, and the five added lines
-are those of \texttt{data/class\_patch.json}; the property \eqref{eq:class} of the resulting
-class is re-verified here rather than assumed.
+\cite{Yang26}. The $7{,}077$-line class is the one supplied with \cite{Yang26}, and the $31$ added
+lines are those of \texttt{data/class\_patch.json}; the property \eqref{eq:class} of the
+resulting class is re-verified here rather than assumed.
 
 \section*{Contribution statement}
 
 The author proposed the problem, the overall approach and the specific experiments, and
 reviewed all results. The research code, the search and the numerical experiments reported in
 this paper were written and executed by an AI agent (Arena.ai Agent Mode), including the
-implementation of the maximum-coverage search, the class search, the exact verification
+implementation of the maximum-coverage search, of both class searches, of the exact verification
 program, the comparison with the published bounds, and the preparation of this manuscript. All mathematical claims rest
 on the published results cited above; no new theorem is asserted. The author checked the
 verification code and the distributed certificates.

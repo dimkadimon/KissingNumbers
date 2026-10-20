@@ -6,8 +6,8 @@
    That repository carries no explicit licence, so we download it and do not
    redistribute it here.
 
-2. capdirs_{9,10,11,13,14,15}.npz -- the tail direction systems for dimensions
-   57-63, from github.com/alexlegeartis/KissingNumbers (MIT).  A copy is shipped
+2. capdirs_{9,10,11,13}.npz -- the tail direction systems for dimensions 57-61,
+   from github.com/alexlegeartis/KissingNumbers (MIT).  A copy is shipped
    in data/tails/ for convenience; this script re-fetches them for checking.
 
 Every download is checked against a SHA-256 recorded below.
@@ -32,8 +32,6 @@ TAILS = [(f"capdirs_{k}.npz", ALEX + f"capdirs_{k}.npz", h) for k, h in [
     (10, "bc4d17399173208c664700e5a97ff6e8b04ffe54b72b5ce20a54c951e9e8015c"),
     (11, "62e21350d0f62718a16a012b8932caf9c5cb16db4f2bd00e99c8f5934e18ba62"),
     (13, "9c6b79689b052545e09c5e0f178be1e653b8002ceb5fc510bb4284d61012ba14"),
-    (14, "81f6283a3545098cb55a67a244fff536d67cd8fd2758d23d39787d01c45a5889"),
-    (15, "43fcb5b5444f97bc2c8eee6ff17bf3eb4c8c1e83463c50c578a4c0c1f4f6c422"),
 ]]
 
 

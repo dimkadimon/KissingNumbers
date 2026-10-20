@@ -2,31 +2,31 @@
 
 Explicit kissing configurations in $\mathbb{R}^d$ for $d=49,\dots,61$, verified in exact
 integer arithmetic. The lower bound improves on the best previously published value in **all
-thirteen** dimensions, by a total margin of **105,643 points**.
+thirteen** dimensions, by a total margin of **195,489 points**.
 
 | $d$ | $k$ | $t$ | tail in $\mathbb{R}^k$ | previous best | source | **this work** | margin |
 |---:|---:|---:|---|---:|---|---:|---:|
-| 49 | 1 | 1 | $A_1$ (2) | 52,430,156 | Yang et al. [1] | **52,430,166** | +10 |
-| 50 | 2 | 3 | $A_2$ (6) | 52,458,468 | Yang et al. [1] | **52,458,498** | +30 |
-| 51 | 3 | 6 | $A_3$ (12) | 52,500,930 | Yang et al. [1] | **52,500,992** | +62 |
-| 52 | 4 | 12 | $D_4$ (24) | 52,585,772 | Yang et al. [1] | **52,585,916** | +144 |
-| 53 | 5 | 20 | $D_5$ (40) | 52,698,696 | Yang et al. [1] | **52,698,960** | +264 |
-| 54 | 6 | 36 | $E_6$ (72) | 52,923,774 | Yang et al. [1] | **52,924,390** | +616 |
-| 55 | 7 | 63 | $E_7$ (126) | 53,301,140 | Yang et al. [1] | **53,302,554** | +1,414 |
-| 56 | 8 | 120 | $E_8$ (240) | 54,085,392 | KissingNumbers [2] | **54,091,260** | +5,868 |
-| 57 | 9 | 153 | record code (306) | 54,534,176 | KissingNumbers [2] | **54,541,902** | +7,726 |
-| 58 | 10 | 255 | record code (510) | 55,893,422 | KissingNumbers [2] | **55,906,248** | +12,826 |
-| 59 | 11 | 302 | record code (604) | 56,505,668 | KissingNumbers [2] | **56,520,630** | +14,962 |
-| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,494,444** | +17,321 |
-| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,943,094** | **+44,400** |
+| 49 | 1 | 1 | $A_1$ (2) | 52,430,156 | Yang et al. [1] | **52,430,218** | +62 |
+| 50 | 2 | 3 | $A_2$ (6) | 52,458,468 | Yang et al. [1] | **52,458,654** | +186 |
+| 51 | 3 | 6 | $A_3$ (12) | 52,500,930 | Yang et al. [1] | **52,501,304** | +374 |
+| 52 | 4 | 12 | $D_4$ (24) | 52,585,772 | Yang et al. [1] | **52,586,538** | +766 |
+| 53 | 5 | 20 | $D_5$ (40) | 52,698,696 | Yang et al. [1] | **52,699,996** | +1,300 |
+| 54 | 6 | 36 | $E_6$ (72) | 52,923,774 | Yang et al. [1] | **52,926,236** | +2,462 |
+| 55 | 7 | 63 | $E_7$ (126) | 53,301,140 | Yang et al. [1] | **53,305,764** | +4,624 |
+| 56 | 8 | 120 | $E_8$ (240) | 54,085,392 | KissingNumbers [2] | **54,097,280** | +11,888 |
+| 57 | 9 | 153 | record code (306) | 54,534,176 | KissingNumbers [2] | **54,549,456** | +15,280 |
+| 58 | 10 | 255 | record code (510) | 55,893,422 | KissingNumbers [2] | **55,918,562** | +25,140 |
+| 59 | 11 | 302 | record code (604) | 56,505,668 | KissingNumbers [2] | **56,535,014** | +29,346 |
+| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,511,882** | +34,759 |
+| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,967,996** | **+69,302** |
 
 Two things are new here. First, the *class*: the published construction uses a set of 7,077
-minimal lines of $P_{48p}$ with inner products $\le 1/3$; `code/class_search.py` augments it to
-**7,082** lines (`data/class_patch.json`). Second, the *images*: the point count depends on the
-images only through the size $S$ of their union, and treating that as a maximum-coverage problem
-over pools of 4,000 automorphic images gives $S$ between $92\%$ and $100\%$ of the trivial bound
-$7082t$. Every line of the class is worth two points per image, so the class growth and the
-coverage search both feed directly into the table.
+minimal lines of $P_{48p}$ with inner products $\le 1/3$, and we grow it to **7,108** lines
+(`data/class_patch.json` always against the fetched 7,077-line class). Second, the *images*: the
+point count depends on the images only through the size $S$ of their union, and treating that as
+a maximum-coverage problem over pools of 4,000 automorphic images gives $S$ between $92\%$ and
+$100\%$ of the trivial bound $7108t$. Every line of the class is worth two points per image, so
+the class growth and the coverage search both feed directly into the table.
 
 ## The construction
 
@@ -44,19 +44,26 @@ The class and the images are the only free choices, and the images act only thro
 
 ## The class
 
-`code/class_search.py` starts from the published 7,077 lines and looks for exchanges: it draws a
-pool of random isometric images, keeps the pool lines that conflict with at most five class
-lines, prunes the class to the lines at risk, and solves the resulting small
-maximum-independent-set instance by iterated drop-and-refill. Six iterations of this hill climb
-add five lines and remove none, giving a class of **7,082** lines. The patch is stored as
+The class problem is to find as many minimal lines of $P_{48p}$ as possible with pairwise
+inner products $\le 1/3$; two lines conflict when $|cGc'^T|>2$, so a class is an independent
+set in the conflict graph. Two searches are used, in sequence.
+
+* `code/class_search.py` — conflict-filtered exchanges. A pool of random isometric images is
+  drawn, the pool lines are kept that conflict with at most five class lines, the class is
+  pruned to the lines at risk, and the resulting small independent-set instance is solved by
+  iterated drop-and-refill. Six passes: 7,077 → 7,082 lines.
+* `code/grow_stream.py` — streamed tightness-based local search. Each batch draws 20 new
+  automorphisms, keeps candidates with at most two conflicts against the current class, and
+  runs free adds, $(1,2)$-swaps and random $(1,1)$-swaps as plateau moves, with the conflict
+  counts maintained incrementally. Fifty batches: 7,082 → **7,108** lines.
+
+The result is a strict superset of the published class (31 lines added, none deleted), again
+checked exactly: $cGc^T=6$, $|cGc'^T|\le2$ for all pairs, distinct lines. It is stored as
 `data/class_patch.json` — the lines added and the indices removed — so the (unlicensed)
 third-party class file itself is still not redistributed.
 
-```sh
-python code/class_search.py --iterations 6 --save   # writes data/class_patch.json
-```
-
-The search is a hill climb, not a certificate: no claim of maximality is made for 7,082 lines.
+Both searches are hill climbs from a known solution, not certificates: no claim of maximality is
+made for 7,108 lines.
 
 ## Reproduce
 
@@ -88,15 +95,16 @@ families here were re-optimised for the enlarged class.
 
 ```
 code/liftlib.py     canonical forms, exact union size, the count formula, the class patch
-code/class_search.py  grows the class beyond 7,077 lines
+code/class_search.py  grows the class by conflict-filtered exchanges (7,077 -> 7,082)
+code/grow_stream.py   grows it further by streamed local search (7,082 -> 7,108)
 code/coverage.py    pool of isometries, greedy max-coverage, iterated local search, 1-swaps
 code/curve.py       S(t) for all t up to tmax in one pass
 code/verify.py      exact independent verification of a saved family
 code/fetch_data.py  downloads the third-party class file, with SHA-256 checks
 families/           the isometry families, one file per tail size t
-data/class_patch.json  the five lines added to the published class
+data/class_patch.json  the 31 lines added to the published class
 data/external/      P48p Gram matrix and generators (Catalogue of Lattices)
-data/tails/         the tail direction systems for dimensions 57-63 (MIT, from [2])
+data/tails/         the tail direction systems for dimensions 57-61 (MIT, from [2])
 results/verified.json   the verified S and N for every claimed dimension
 ```
 
@@ -106,7 +114,7 @@ results/verified.json   the verified S and N for every claimed dimension
 * The $7{,}077$-line class and the lifting theorem: supplementary data and Theorem 2.5 of
   Yang et al. [1]. The class file is downloaded, not redistributed here, because that
   repository carries no explicit licence.
-* The tail direction systems for $k=9,\dots,15$: the `capdirs_*.npz` files of [2] (MIT),
+* The tail direction systems for $k=9,\dots,13$: the `capdirs_*.npz` files of [2] (MIT),
   shipped in `data/tails/` with attribution. They encode the best known 60° codes of
   $\mathbb{R}^k$ [5] and, for $k=12$, the 756 minimal vectors of the Coxeter–Todd lattice.
 * The observation that $d=62,63$ cannot be reached by this construction is due to the
@@ -114,14 +122,15 @@ results/verified.json   the verified S and N for every claimed dimension
 
 ## What this method cannot do
 
-The ceiling of the construction is $52{,}416{,}000+2\cdot|C_0|\,t+2t$, which with 7,082 lines
-is $60{,}589{,}782$ at $d=61$; the shipped family reaches $98.9\%$ of it, so at most $646{,}688$
+The ceiling of the construction is $52{,}416{,}000+2\cdot|C_0|\,t+2t$, which with 7,108 lines
+is $60{,}619{,}786$ at $d=61$; the shipped family reaches $98.9\%$ of it, so at most $651{,}790$
 further points are available in that dimension from any images. Dimensions 62 and 63 are out of
-reach even with the enlarged class (ceiling $66{,}100{,}356$ and $70{,}576{,}812$ against
+reach even with the enlarged class (ceiling $66{,}150{,}588$ and $70{,}643{,}476$ against
 $71{,}310{,}732$ and $138{,}419{,}844$ from the Edel–Rains–Sloane chain [6]), and from $d=64$,
-where [6] gives $331{,}737{,}984$, this family is not competitive at all. A class of 8,250 lines
-would put $d=61$ near $60{,}0$ million; finding one is the open "class problem", the same one
-that [2] describes for the Leech lattice and for $\Gamma_{72}$.
+where [6] gives $331{,}737{,}984$, this family is not competitive at all. Every further class
+line is worth $2t$ points: a class of 8,250 lines would put $d=61$ above $61.9$ million. Finding
+one is the open "class problem", the same one that [2] describes for the Leech lattice and for
+$\Gamma_{72}$.
 
 ## References
 
