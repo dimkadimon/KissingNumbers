@@ -4,3 +4,4 @@ data/external/class_p48_7077.npy
 __pycache__/
 *.pyc
 .venv/
+*.log

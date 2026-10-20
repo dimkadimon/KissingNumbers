@@ -1,100 +1,106 @@
 {
  "1": {
-  "N": 52430218,
-  "S": 7108,
-  "class_lines": 7108,
+  "N": 52430388,
+  "S": 7193,
+  "class_lines": 7193,
   "family": "families/family_t1.npz",
   "loss": 0,
   "t": 1
  },
  "12": {
-  "N": 52586538,
-  "S": 85257,
-  "class_lines": 7108,
+  "N": 52588576,
+  "S": 86276,
+  "class_lines": 7193,
   "family": "families/family_t12.npz",
-  "loss": 39,
+  "loss": 40,
   "t": 12
  },
  "120": {
-  "N": 54097280,
-  "S": 840520,
-  "class_lines": 7108,
+  "N": 54117390,
+  "S": 850575,
+  "class_lines": 7193,
   "family": "families/family_t120.npz",
-  "loss": 12440,
+  "loss": 12585,
   "t": 120
  },
  "153": {
-  "N": 54549456,
-  "S": 1066575,
-  "class_lines": 7108,
+  "N": 54574792,
+  "S": 1079243,
+  "class_lines": 7193,
   "family": "families/family_t153.npz",
-  "loss": 20949,
+  "loss": 21286,
   "t": 153
  },
  "20": {
-  "N": 52699996,
-  "S": 141978,
-  "class_lines": 7108,
+  "N": 52703384,
+  "S": 143672,
+  "class_lines": 7193,
   "family": "families/family_t20.npz",
-  "loss": 182,
+  "loss": 188,
   "t": 20
  },
  "255": {
-  "N": 55919416,
-  "S": 1751453,
-  "loss": 61087,
+  "N": 55960474,
+  "S": 1771982,
+  "class_lines": 7193,
+  "family": "families/family_t255.npz",
+  "loss": 62233,
   "t": 255
  },
  "3": {
-  "N": 52458654,
-  "S": 21324,
-  "class_lines": 7108,
+  "N": 52459164,
+  "S": 21579,
+  "class_lines": 7193,
   "family": "families/family_t3.npz",
   "loss": 0,
   "t": 3
  },
  "302": {
-  "N": 56535014,
-  "S": 2059205,
-  "class_lines": 7108,
+  "N": 56583474,
+  "S": 2083435,
+  "class_lines": 7193,
   "family": "families/family_t302.npz",
-  "loss": 87411,
+  "loss": 88851,
   "t": 302
  },
  "36": {
-  "N": 52926236,
-  "S": 255082,
-  "class_lines": 7108,
+  "N": 52932310,
+  "S": 258119,
+  "class_lines": 7193,
   "family": "families/family_t36.npz",
-  "loss": 806,
+  "loss": 829,
   "t": 36
  },
  "378": {
-  "N": 57513676,
-  "S": 2548460,
-  "loss": 138364,
+  "N": 57573374,
+  "S": 2578309,
+  "class_lines": 7193,
+  "family": "families/family_t378.npz",
+  "loss": 140645,
   "t": 378
  },
  "577": {
-  "N": 59971830,
-  "S": 3777338,
-  "loss": 323978,
+  "N": 60057914,
+  "S": 3820380,
+  "class_lines": 7193,
+  "family": "families/family_t577.npz",
+  "loss": 329981,
   "t": 577
  },
  "6": {
-  "N": 52501304,
-  "S": 42646,
-  "class_lines": 7108,
+  "N": 52502324,
+  "S": 43156,
+  "class_lines": 7193,
   "family": "families/family_t6.npz",
   "loss": 2,
   "t": 6
  },
  "63": {
-  "N": 53305764,
-  "S": 444819,
-  "class_lines": 7108,
+  "N": 53316308,
+  "S": 450091,
+  "class_lines": 7193,
   "family": "families/family_t63.npz",
-  "loss": 2985,
+  "loss": 3068,
   "t": 63
  }
 }
