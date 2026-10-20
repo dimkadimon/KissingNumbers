@@ -82,7 +82,9 @@ done
 `data/class_patch.json` to the fetched class, checks each $A_i$ is an isometry
 ($A_iGA_i^T=G$), checks the class ($cGc^T=6$, $|cGc'^T|\le2$, distinct lines), recomputes
 $S=|\bigcup_i C_0A_i|$ **without hashing** (sign-canonical integer rows, `np.unique(axis=0)`),
-and prints $N=52416000+2S+2t$. Nothing is taken on trust from the search.
+and prints $N=52416000+2S+2t$. Nothing is taken on trust from the search. `code/certificate.py`
+runs the same checks over the whole table and writes `results/certificate.txt`, whose last line
+asserts that every entry matches `results/verified.json`.
 
 To search again from scratch (about 6 minutes per 100 images on 2 cores):
 
@@ -104,12 +106,15 @@ code/grow_stream2.py  adds (r,r+1) exchanges, restarted (7,108 -> 7,193)
 code/coverage.py    pool of isometries, greedy max-coverage, iterated local search, 1-swaps
 code/curve.py       S(t) for all t up to tmax in one pass
 code/verify.py      exact independent verification of a saved family
+code/certificate.py re-checks every entry of the table and writes results/certificate.txt
 code/fetch_data.py  downloads the third-party class file, with SHA-256 checks
 families/           the isometry families, one file per tail size t
 data/class_patch.json  the lines added to (and removed from) the published class
 data/external/      P48p Gram matrix and generators (Catalogue of Lattices)
 data/tails/         the tail direction systems for dimensions 57-61 (MIT, from [2])
 results/verified.json   the verified S and N for every claimed dimension
+results/certificate.txt one-line exact certificate per dimension (code/certificate.py)
+results/pool_stats.json pool size, word length and seed behind each shipped family
 ```
 
 ## Provenance and credits

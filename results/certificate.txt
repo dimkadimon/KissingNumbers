@@ -1,0 +1,20 @@
+certificate for kissing49-61
+class: 7193 lines, norms [6], max |<c,c'>| = 2, distinct: yes
+formula: N = 52416000 + 2S + 2t
+written: 2026-10-20 15:04:46
+
+t=   1  isometries    1 ok  S=    7193  N=  52,430,388  matches results/verified.json
+t=   3  isometries    3 ok  S=   21579  N=  52,459,164  matches results/verified.json
+t=   6  isometries    6 ok  S=   43156  N=  52,502,324  matches results/verified.json
+t=  12  isometries   12 ok  S=   86276  N=  52,588,576  matches results/verified.json
+t=  20  isometries   20 ok  S=  143672  N=  52,703,384  matches results/verified.json
+t=  36  isometries   36 ok  S=  258119  N=  52,932,310  matches results/verified.json
+t=  63  isometries   63 ok  S=  450091  N=  53,316,308  matches results/verified.json
+t= 120  isometries  120 ok  S=  850575  N=  54,117,390  matches results/verified.json
+t= 153  isometries  153 ok  S= 1079243  N=  54,574,792  matches results/verified.json
+t= 255  isometries  255 ok  S= 1771982  N=  55,960,474  matches results/verified.json
+t= 302  isometries  302 ok  S= 2083435  N=  56,583,474  matches results/verified.json
+t= 378  isometries  378 ok  S= 2578309  N=  57,573,374  matches results/verified.json
+t= 577  isometries  577 ok  S= 3820380  N=  60,057,914  matches results/verified.json
+
+all entries match

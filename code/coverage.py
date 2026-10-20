@@ -178,7 +178,13 @@ def main():
     print(f"t={a.t} S={S} (exact)  N={N:,}  [{time.time()-t0:.0f}s]", flush=True)
     if a.out:
         np.savez_compressed(a.out, isometries=fam)
-        print(f"wrote {a.out}")
+        # provenance of the pool, so a family can be traced back to its run
+        json.dump({"t": a.t, "pool": len(mats), "words": a.words, "seed": a.seed,
+                   "perturb": a.perturb, "grown_class": bool(a.grown),
+                   "seed_family": a.seed_family, "S": int(S), "N": int(N),
+                   "distinct_lines_in_pool": int(n_ids)},
+                  open(os.path.splitext(a.out)[0] + ".pool.json", "w"), indent=1)
+        print(f"wrote {a.out} (+ .pool.json)")
 
 
 if __name__ == "__main__":
