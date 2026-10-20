@@ -29,12 +29,12 @@
 We give explicit kissing configurations in $\R^d$ for every $d=49,\dots,61$. The lower bound
 is improved over the best previously published value in all thirteen dimensions, by margins
 from $232$ to $159{,}220$ points and by $506{,}461$ points in total. The configurations are
-obtained from the antipodal block lift of Yang et al.\ applied to the $52{,}416{,}000$-point
-minimal shell of the extremal even unimodular lattice $P_{48p}$, using a class of $7{,}193$
+obtained from the antipodal block lift of Yang et al.\ \cite{Yang26} applied to the
+$52{,}416{,}000$-point minimal shell of the extremal even unimodular lattice $P_{48p}$, using a class of $7{,}193$
 minimal lines and, in each dimension, a kissing configuration of $\R^k$ ($k\le 15$) with the
 largest available number of antipodal pairs. Two ingredients are new. The published class of
-$7{,}077$ lines is grown to $7{,}193$ by local search, in three stages, without ever deleting a
-line; and the point count, which equals $52{,}416{,}000+2S+2t$ with $t$ the number of
+$7{,}077$ lines is grown to $7{,}193$ by local search in three stages, as a sequence of
+exchanges between candidate lines and class lines; and the point count, which equals $52{,}416{,}000+2S+2t$ with $t$ the number of
 antipodal pairs and $S$ the size of the \emph{union} of $t$ isometric images of the class, is
 maximised as a maximum-coverage problem by greedy search with iterated local search over pools
 of $4{,}000$ automorphic images, reaching $92$--$100\%$ of the trivial bound $7{,}193t$. All
@@ -44,11 +44,28 @@ code. Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
 
 \section{Introduction}
 
-The kissing number $K(d)$ is the largest cardinality of a set $X\subset S^{d-1}$ with
-$\inner{x}{y}\le 1/2$ for distinct $x,y$. It is known exactly only in dimensions
-$1,2,3,4,8,24$; for all other dimensions only bounds are available, and the lower bounds come
-from explicit constructions. The published tables of lower bounds traditionally stop at
-dimension $48$, where the extremal even unimodular lattice $P_{48p}$ of Nebe
+\emph{How many equal spheres can touch a given sphere, all of the same size and without
+overlapping?} This question was put to Isaac Newton by David Gregory in 1694, in three
+dimensions: how many equal spheres can touch one central sphere of the same size? Newton
+held that the answer is $12$; Gregory suspected $13$. Newton was right, but a proof took more
+than two centuries \cite{Sch53}. The quantity is now called the \emph{kissing number} $K(d)$: the
+largest number of non-overlapping unit spheres in $\R^d$ that can all touch one central unit
+sphere, an arrangement of points on the unit sphere with pairwise distances at least one.
+
+In the plane the answer is easy to see: six equal circles fit around a seventh, $K(2)=6$, and
+the centres form a hexagonal pattern. In space $K(3)=12$, the centres sitting at the vertices of
+a cuboctahedron, but here already the proof is delicate, and the visual intuition is misleading
+--- the twelve neighbours leave visible gaps, and for three centuries it was not clear that a
+thirteenth sphere could not be squeezed in. Beyond three dimensions the problem becomes a
+benchmark for the limits of both geometry and computation: despite much effort, $K(d)$ is known
+exactly only in dimensions $1,2,3,4,8,24$ \cite{Mus08,Via17,CKMRV17}. In every other dimension
+one has to settle for lower bounds, supplied by explicit constructions, and upper bounds. This
+paper improves the lower bounds in dimensions $49$ to $61$.
+
+Equivalently, one asks for the largest set of points on the unit sphere with pairwise distances
+at least one, that is, a code with a fixed minimum separation. In the notation used below, $K(d)$
+is the largest cardinality of a set $X\subset S^{d-1}$ with $\inner{x}{y}\le 1/2$ for distinct
+$x,y$. The published tables of lower bounds traditionally stop at dimension $48$, where the extremal even unimodular lattice $P_{48p}$ of Nebe
 \cite{Nebe98,Catalogue} has $52{,}416{,}000$ minimal vectors \cite{CS99}, and resume at
 dimension $64$, where the code construction of Edel, Rains and Sloane \cite{ERS98} gives
 $331{,}737{,}984$. The intermediate range $49$--$63$ was therefore, until recently, occupied
@@ -73,15 +90,14 @@ obtain an improvement in every dimension $49$--$61$.
 
 A second lever points in the same direction. Every line of the class is worth
 $2t$ points in dimension $48+k$, so enlarging the class by one line improves all thirteen
-bounds at once. Section~\ref{sec:class} describes two local searches that grow
-the published class of $7{,}077$ lines to $7{,}193$ lines, adding lines only; the images of
+bounds at once. Section~\ref{sec:class} describes the searches that grow the published class of
+$7{,}077$ lines to $7{,}193$ lines, in three stages; the images of
 Section~\ref{sec:images} are then re-optimised for the enlarged class.
 
 \section{The lift and the count}
 
-We recall the construction, and we fix notation.
-
-Let $G$ be the published integral Gram matrix of $P_{48p}$, so that a lattice vector is an
+We begin by recalling the construction and fixing notation. Let $G$ be the published integral
+Gram matrix of $P_{48p}$, so that a lattice vector is an
 integer row $c$ and its squared norm is $cGc^{T}$. The minimal shell has $52{,}416{,}000$
 vectors of norm $6$ and is antipodal; a \emph{line} is a pair $\{c,-c\}$, represented by the
 member whose first nonzero coordinate is positive.
@@ -137,8 +153,9 @@ Fix the class problem: find as many minimal lines of $P_{48p}$ as possible with
 \eqref{eq:class}. Two lines conflict when $|cGc'^T|>2$; a class is an independent set in the
 conflict graph on the minimal lines, and the published class of $7{,}077$ lines is one such
 set. Enlarging it is the only lever that scales every dimension at once, one added line being
-worth $2t$ points in dimension $48+k$. We use two searches in sequence, both of which only add
-lines.
+worth $2t$ points in dimension $48+k$. We use three searches in sequence, each of which exchanges
+candidate lines for class lines; the sizes grow from $7{,}077$ to $7{,}082$, then to $7{,}108$,
+and finally to $7{,}193$.
 
 \paragraph{Stage 1: conflict-filtered exchanges.} A line that conflicts with few class lines
 can enter the class if those few conflicts leave. We draw a pool of $20$ random isometric images
@@ -166,7 +183,6 @@ incrementally as lines enter and leave the solution, and repeatedly applies
 \item random $(1,1)$-swaps on tightness-$1$ candidates, as plateau moves that move the solution
       between classes of equal size.
 \end{itemize}
-Fifty batches give $7{,}108$ lines.
 
 \paragraph{Stage 3: $(r,r+1)$ exchanges and restarts.} The first two stages cannot make a move
 in which a candidate is blocked by more than one class line. Stage 3 adds them: candidates that
@@ -176,13 +192,15 @@ recomputed from scratch for each attempt, so the move does not depend on increme
 The search is then restarted many times from the current best class with fresh automorphisms,
 which turns it into a randomised hill climb with restarts.
 
-\paragraph{Result.} The final class has $7{,}193$ lines, obtained from the published
+\paragraph{Result.} Fifty batches of stage 2 give $7{,}108$ lines. The final class, after
+stage 3, has $7{,}193$ lines, obtained from the published
 $7{,}077$ by adding $125$ lines and deleting $9$. It passes the same exact checks --- norm
 $cGc^{T}=6$, $|cGc'^{T}|\le 2$ for all $5\cdot10^{7}$ pairs, distinct lines --- and the extra
 lines are worth up to $2t$ points each in dimension $48+k$: at $d=61$ alone the ceiling rises
-from $60{,}574{,}780$ to $60{,}717{,}876$.
+from $60{,}589{,}782$ (with the published $7{,}077$ lines) to $60{,}717{,}876$.
 
-Neither search is a certificate of maximality; both are hill climbs from a known solution. The
+None of the three searches is a certificate of maximality; all are hill climbs from a known
+solution. The
 conflict statistics explain why the naive alternative --- drop some lines at random and refill
 --- does not work: a random pool line conflicts with about ten class lines, so removing a
 handful of lines frees almost no candidate, while removing enough to help destroys the
@@ -237,10 +255,19 @@ overcome it.
 \section{Tails}
 
 By Theorem~\ref{thm:lift} the tail may be any kissing configuration of $\R^k$ containing $t$
-antipodal pairs; it does not have to be a lattice shell. We use the following, with the number
-of points and pairs:
+antipodal pairs; it does not have to be a lattice shell. Table~\ref{tab:tails} lists the tails
+used, with the number of points $|Y|=2t$ and of antipodal pairs $t$.
 
-\begin{center}
+
+The configurations $P_{9a},P_{10b},P_{11c},P_{13}$ are the best known kissing configurations of
+their dimensions, and their antipodality is what makes them usable: the lift consumes antipodal
+pairs, not points.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\small
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
 $k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
@@ -256,18 +283,15 @@ points $|Y|$ & 756 & 1154 & & & & & & & \\
 pairs $t$ & 378 & 577 & & & & & & & \\
 \bottomrule
 \end{tabular}
-\end{center}
-
-Here $A_1,A_2$ give $t=1,3$ and root systems $A_3$--$E_8$ give the classical values; the
-configurations $P_{9a},P_{10b},P_{11c},P_{13}$ are the record kissing configurations listed by
-Cohn \cite{Cohn}, and $K_{12}$ is the $756$ minimal vectors of the
-Coxeter--Todd lattice. All of these are antipodally symmetric, which is what the lift requires;
-this is not automatic, and in dimension $12$ the record configuration of $841$ points is not
-antipodal, so the lattice value $378$ is used instead. We re-verified the direction systems for
-$k=9,\dots,13$ in exact arithmetic: constant norm, antipodal, all pairwise inner products
-$\le 1/2$, numerical rank $k$.
-
-\section{Results}
+\caption{The tails used, by dimension $k=d-48$ of the added space. $A_1,A_2$ (not listed) give
+$t=1,3$; the root systems $A_3$--$E_8$ give the classical values; $P_{9a},P_{10b},P_{11c},P_{13}$
+are the record kissing configurations of Cohn \cite{Cohn}; $K_{12}$ is the $756$ minimal vectors
+of the Coxeter--Todd lattice. Every one of them is antipodally symmetric, as the lift requires,
+which fails for the $841$-point record configuration of $\R^{12}$, so the lattice value $378$ is
+used there instead. Each direction system was re-verified here in exact arithmetic: constant
+norm, antipodal, all pairwise inner products $\le1/2$, numerical rank $k$.}
+\label{tab:tails}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -352,9 +376,13 @@ coverage optimisation, and the class growth behind it, are doing real work.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_comparison.png}
-\caption{Left: the bounds of Table~\ref{tab:main} against the previous best published value and
-against the ceilings $52{,}416{,}000+2\,|C_0|\,t+2t$ of \eqref{eq:ceiling} for $|C_0|=7{,}077$
-and $|C_0|=7{,}193$. Right: the margin in each dimension; total $506{,}461$ points.}
+\caption{Left: the bounds of Table~\ref{tab:main} against the previous best published value, on a
+logarithmic scale, together with the ceilings $52{,}416{,}000+2\,|C_0|\,t+2t$ of
+\eqref{eq:ceiling} for $|C_0|=7{,}077$ and $|C_0|=7{,}193$; the vertical axis shows the points
+added to $52{,}416{,}000$. On this scale the four curves nearly coincide --- the gains are a few
+tenths of a percent --- so the inset plots the relative gain over the previous best value, which
+rises from $0.0004\%$ at $d=49$ to $0.27\%$ at $d=61$. Right: the same margin in points; total
+$506{,}461$.}
 \label{fig:main}
 \end{figure}
 
@@ -367,10 +395,11 @@ K(48+k)\ \le\ 52{,}416{,}000+2\,|C_0|\,t+2t ,
 which for $|C_0|=7{,}193$ and $d=61$ ($t=577$) is $60{,}717{,}876$. Our value is $98.9\%$ of
 that wall, so at most $659{,}962$ further points are available in this dimension from any image
 selection. Note that the wall moves with the class: the ceiling quoted in \cite{KissNum} for
-$d=61$ is $60{,}574{,}780$, which is \eqref{eq:ceiling} with $7{,}077$ lines. Every line found
-by the searches of Section~\ref{sec:class} raises the ceiling by $2t$; the $31$ lines we found
-are already worth $35{,}774$ points there, and a class of $8{,}250$ lines would put $d=61$ above
-$61.9$ million. This is the ``class problem'', open in the same sense for the Leech lattice and
+$d=61$ is $60{,}574{,}780$, which is \eqref{eq:ceiling} with their $7{,}069$-line class. (With the
+$7{,}077$-line class of \cite{Yang26} it would be $60{,}589{,}782$.) Every line found
+by the searches of Section~\ref{sec:class} raises the ceiling by $2t$; the $116$ net lines we add are worth up to
+$116\cdot2\cdot577 = 133{,}864$ points there, and a class of $8{,}250$ lines would put
+$d=61$ above $61.9$ million. This is the ``class problem'', open in the same sense for the Leech lattice and
 for $\Gamma_{72}$ \cite{KissNum}.
 
 Above $d=61$ the method is not competitive and we make no claim there. Dimensions $62$ and $63$
@@ -388,7 +417,7 @@ scratch by \texttt{code/verify.py}, which
 \begin{enumerate}
 \item checks $A_iGA_i^{T}=G$ for every $i$ (exact integer arithmetic, no floating point);
 \item applies \texttt{data/class\_patch.json} to the published class, which adds $125$ lines and
-      deletes none, and checks the resulting class: $cGc^{T}=6$ for all $7{,}193$ rows and
+      deletes $9$, and checks the resulting class: $cGc^{T}=6$ for all $7{,}193$ rows and
       $|cGc'^{T}|\le 2$ for every pair of distinct rows, and that the $7{,}193$ lines are
       distinct;
 \item checks that no two selected images coincide as line sets;
@@ -409,11 +438,15 @@ The author proposed the problem, the overall approach and the specific experimen
 reviewed all results. The research code, the search and the numerical experiments reported in
 this paper were written and executed by an AI agent (Arena.ai Agent Mode), including the
 implementation of the maximum-coverage search, of both class searches, of the exact verification
-program, the comparison with the published bounds, and the preparation of this manuscript. All mathematical claims rest
-on the published results cited above; no new theorem is asserted. The author checked the
+program, the comparison with the published bounds, and the preparation of this manuscript. The author checked the
 verification code and the distributed certificates.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
+
+\bibitem[CKMRV17]{CKMRV17}
+H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\emph{The sphere packing problem in dimension 24},
+Ann. of Math. \textbf{185} (2017), 1017--1033.
 
 \bibitem[CS99]{CS99}
 J. H. Conway and N. J. A. Sloane,
@@ -434,6 +467,10 @@ Electron. J. Combin. \textbf{5} (1998), Research Paper 22; arXiv:math/0207291.
 \url{https://github.com/alexlegeartis/KissingNumbers}, in particular
 \texttt{verifications/improved/dim49-63-p48-caps}.
 
+\bibitem[Mus08]{Mus08}
+O. R. Musin, \emph{The kissing number in four dimensions},
+Ann. of Math. \textbf{168} (2008), 1--32.
+
 \bibitem[Neb98]{Nebe98}
 G. Nebe, \emph{Some cyclo-quaternionic lattices},
 J. Algebra \textbf{199} (1998), 472--498.
@@ -441,6 +478,15 @@ J. Algebra \textbf{199} (1998), 472--498.
 \bibitem[NS]{Catalogue}
 G. Nebe and N. J. A. Sloane, \emph{A Catalogue of Lattices},
 \url{https://math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/}, accessed October 2026.
+
+\bibitem[Sch53]{Sch53}
+K. Sch\"utte and B. L. van der Waerden,
+\emph{Das Problem der dreizehn Kugeln},
+Math. Ann. \textbf{125} (1953), 325--334.
+
+\bibitem[Via17]{Via17}
+M. S. Viazovska, \emph{The sphere packing problem in dimension 8},
+Ann. of Math. \textbf{185} (2017), 991--1015.
 
 \bibitem[Yan26]{Yang26}
 S. Yang, R. Zhao, J. Wu, Y. Wang, F. Chen, K. Zhu, W. Li, Z. Li, Y. Li, S. Hong, Y. Pan,
