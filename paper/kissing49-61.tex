@@ -229,13 +229,6 @@ most promising incoming and $8$ lowest-value outgoing images, followed by iterat
 search: remove a random sixth of the family, refill greedily, polish, and keep the result if
 the union grew.
 
-\paragraph{Ablation.} Table~\ref{tab:ablation} separates the two levers: the families are held
-fixed and only the class changes. Every stage of the growth from $7{,}077$ to $7{,}193$ lines
-increases $S$ at every $t$, and at $t=577$ the last stage alone is worth $42{,}202$ lines of
-union, out of the $85\cdot577=49{,}045$ that its $85$ new class lines could supply in the
-absence of overlap; the shortfall is the overlap the larger class forces, not a failure of the
-search.
-
 \paragraph{What binds.} The pool binds, not the local search. On the $7{,}193$-line class the
 search reaches $S=3{,}820{,}380$ at $t=577$, i.e.\ $92.05\%$ of $|C_0|t$; the small-$t$ entries
 sit at $99.95\%$ or above, where $1$-swaps alone close everything that is left. Starting the
@@ -257,6 +250,14 @@ construction therefore needs a family with no short relations, not a single gene
 the same obstruction that the ceiling analysis of \cite{KissNum} describes, and we have not
 overcome it.
 
+\paragraph{Ablation.} Table~\ref{tab:ablation} separates the two levers: the families are held
+fixed and only the class changes. Every stage of the growth from $7{,}077$ to $7{,}193$ lines
+increases $S$ at every $t$, and at $t=577$ the last stage alone is worth $42{,}202$ lines of
+union, out of the $85\cdot577=49{,}045$ that its $85$ new class lines could supply in the
+absence of overlap; the shortfall is the overlap the larger class forces, not a failure of the
+search.
+
+
 \section{Tails}
 
 By Theorem~\ref{thm:lift} the tail may be any kissing configuration of $\R^k$ containing $t$
@@ -264,7 +265,43 @@ antipodal pairs; it does not have to be a lattice shell. Table~\ref{tab:tails} l
 used, with the number of points $|Y|=2t$ and of antipodal pairs $t$. All of them are antipodal,
 which is what the lift requires: it consumes antipodal pairs, not points.
 
-\begin{table}[t]
+
+
+\section{Results}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $t$ & $|C_0|=7{,}077$ & $7{,}082$ & $7{,}108$ & $7{,}193$ \\
+\midrule
+49 & 1 & 7{,}077 & 7{,}082 & 7{,}108 & 7{,}193 \\
+50 & 3 & 21{,}231 & 21{,}246 & 21{,}324 & 21{,}579 \\
+51 & 6 & 42{,}460 & 42{,}490 & 42{,}646 & 43{,}156 \\
+52 & 12 & 84{,}886 & 84{,}946 & 85{,}257 & 86{,}276 \\
+53 & 20 & 141{,}360 & 141{,}459 & 141{,}977 & 143{,}672 \\
+54 & 36 & 253{,}981 & 254{,}159 & 255{,}082 & 258{,}119 \\
+55 & 63 & 442{,}905 & 443{,}214 & 444{,}819 & 450{,}091 \\
+56 & 120 & 837{,}045 & 837{,}625 & 840{,}646 & 850{,}575 \\
+57 & 153 & 1{,}062{,}166 & 1{,}062{,}901 & 1{,}066{,}697 & 1{,}079{,}243 \\
+58 & 255 & 1{,}744{,}279 & 1{,}745{,}473 & 1{,}751{,}636 & 1{,}771{,}982 \\
+59 & 302 & 2{,}051{,}070 & 2{,}052{,}463 & 2{,}059{,}649 & 2{,}083{,}435 \\
+60 & 378 & 2{,}538{,}709 & 2{,}540{,}409 & 2{,}549{,}175 & 2{,}578{,}309 \\
+61 & 577 & 3{,}763{,}184 & 3{,}765{,}682 & 3{,}778{,}178 & 3{,}820{,}380 \\
+\bottomrule
+\end{tabular}
+\caption{The ablation of Section~\ref{sec:images}. The families are those of Table~\ref{tab:main}
+and only the class changes, so each column shows the effect of the class alone on the union of a
+fixed set of images. Every stage
+increases $S$ at every $t$; at $t=577$ the last stage adds $42{,}202$ lines of union out of the
+$49{,}045$ that its $85$ new class lines could supply, the difference being the overlap that a
+larger class forces.}
+\label{tab:ablation}
+\end{table}
+
+
+\begin{table}[!ht]
 \centering
 \small
 \begin{tabular}{@{}lccccccccc@{}}
@@ -292,9 +329,7 @@ norm, antipodal, all pairwise inner products $\le1/2$, numerical rank $k$.}
 \label{tab:tails}
 \end{table}
 
-\section{Results}
-
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -325,7 +360,7 @@ pairwise disjoint ($S=7{,}193t$), so the ceiling of the construction is attained
 Table~\ref{tab:main} gives the results. In each dimension the value is
 $52{,}416{,}000+2S+2t$ with the $S$ and $t$ of Table~\ref{tab:entries}.
 
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
 \begin{tabular}{@{}rrrrrr@{}}
@@ -347,9 +382,12 @@ $d$ & $t$ & $S$ & max $7{,}193t$ & loss & $S/(7{,}193t)$ \\
 61 & 577 & 3{,}820{,}380 & 4{,}150{,}361 & 329{,}981 & $92.049\%$ \\
 \bottomrule
 \end{tabular}
-\caption{The union sizes behind Table~\ref{tab:main}. The last column is the fraction of the
-trivial ceiling $7{,}193t$ that the chosen images attain; the loss grows quadratically in $t$,
-as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx 2.4$ for a random automorphism.}
+\caption{The union sizes behind Table~\ref{tab:main}. The \emph{loss} is the number of lines
+counted twice: the $t$ images hold $7{,}193t$ lines in total, but a line occurring in two or more
+of them is one line of their union, so $S=7{,}193t-\text{loss}$, and each lost line costs two
+points. The last column is the fraction of the trivial maximum $7{,}193t$ attained. The loss grows
+quadratically in $t$, as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx2.4$ for a
+random automorphism $g$.}
 \label{tab:entries}
 \end{table}
 
@@ -385,36 +423,6 @@ room lies. Right: the margin in points; total $506{,}461$.}
 \label{fig:main}
 \end{figure}
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}rrrrrrr@{}}
-\toprule
-$d$ & $t$ & $|C_0|=7{,}077$ & $7{,}082$ & $7{,}108$ & $7{,}193$ & $7{,}108\to7{,}193$ \\
-\midrule
-49 & 1 & 7{,}077 & 7{,}082 & 7{,}108 & 7{,}193 & $85$ \\
-50 & 3 & 21{,}231 & 21{,}246 & 21{,}324 & 21{,}579 & $255$ \\
-51 & 6 & 42{,}460 & 42{,}490 & 42{,}646 & 43{,}156 & $510$ \\
-52 & 12 & 84{,}886 & 84{,}946 & 85{,}257 & 86{,}276 & $1{,}019$ \\
-53 & 20 & 141{,}360 & 141{,}459 & 141{,}977 & 143{,}672 & $1{,}695$ \\
-54 & 36 & 253{,}981 & 254{,}159 & 255{,}082 & 258{,}119 & $3{,}037$ \\
-55 & 63 & 442{,}905 & 443{,}214 & 444{,}819 & 450{,}091 & $5{,}272$ \\
-56 & 120 & 837{,}045 & 837{,}625 & 840{,}646 & 850{,}575 & $9{,}929$ \\
-57 & 153 & 1{,}062{,}166 & 1{,}062{,}901 & 1{,}066{,}697 & 1{,}079{,}243 & $12{,}546$ \\
-58 & 255 & 1{,}744{,}279 & 1{,}745{,}473 & 1{,}751{,}636 & 1{,}771{,}982 & $20{,}346$ \\
-59 & 302 & 2{,}051{,}070 & 2{,}052{,}463 & 2{,}059{,}649 & 2{,}083{,}435 & $23{,}786$ \\
-60 & 378 & 2{,}538{,}709 & 2{,}540{,}409 & 2{,}549{,}175 & 2{,}578{,}309 & $29{,}134$ \\
-61 & 577 & 3{,}763{,}184 & 3{,}765{,}682 & 3{,}778{,}178 & 3{,}820{,}380 & $42{,}202$ \\
-\bottomrule
-\end{tabular}
-\caption{The ablation of Section~\ref{sec:images}. The families are those of Table~\ref{tab:main}
-and only the class changes, so each column shows the effect of the class alone on the union of a
-fixed set of images. Every stage
-increases $S$ at every $t$; at $t=577$ the last stage adds $42{,}202$ lines of union out of the
-$49{,}045$ that its $85$ new class lines could supply, the difference being the overlap that a
-larger class forces.}
-\label{tab:ablation}
-\end{table}
 
 \section{Where this method stops}
 
@@ -443,8 +451,7 @@ target, and we have only ruled out the cyclic families that came to mind. Third,
 the same lift applies to any lattice shell with a large class of lines at inner product
 $\le1/3$, so the Leech lattice and $\Gamma_{72}$ \cite{KissNum} are the obvious next test beds,
 and the tail side is limited only by the record antipodal kissing configurations of small
-dimensions. Beyond $d=63$ the construction is not competitive with the Edel--Rains--Sloane chain
-\cite{ERS98}, and we do not expect that to change.
+dimensions.
 
 Above $d=61$ the method is not competitive and we make no claim there. Dimensions $62$ and $63$
 are dominated by the Edel--Rains--Sloane code construction \cite{ERS98}, which gives
