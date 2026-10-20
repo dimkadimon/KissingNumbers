@@ -28,7 +28,7 @@
 \begin{abstract}
 We give explicit kissing configurations in $\R^d$ for every $d=49,\dots,61$. The lower bound
 is improved over the best previously published value in all thirteen dimensions, by margins
-from $62$ to $69{,}302$ points and by $195{,}489$ points in total. The configurations are
+from $62$ to $73{,}136$ points and by $201{,}971$ points in total. The configurations are
 obtained from the antipodal block lift of Yang et al.\ applied to the $52{,}416{,}000$-point
 minimal shell of the extremal even unimodular lattice $P_{48p}$, using a class of $7{,}108$
 minimal lines and, in each dimension, a kissing configuration of $\R^k$ ($k\le 15$) with the
@@ -206,7 +206,7 @@ search: remove a random sixth of the family, refill greedily, polish, and keep t
 the union grew.
 
 \paragraph{What binds.} The pool binds, not the local search. On the $7{,}108$-line class the
-search reaches $S=3{,}775{,}421$ at $t=577$, i.e.\ $92.05\%$ of $|C_0|t$; the small-$t$ entries
+search reaches $S=3{,}777{,}338$ at $t=577$, i.e.\ $92.10\%$ of $|C_0|t$; the small-$t$ entries
 sit at $99.95\%$ or above, where $1$-swaps alone close everything that is left. Starting the
 search from an existing family and adding $4{,}000$ fresh images moves $S$ by thousands of
 lines, whereas local search on a fixed pool moves it by tens.
@@ -277,14 +277,14 @@ $d$ & $k$ & $t$ & previous best & source & \textbf{this work} & margin \\
 55 & 7 & 63  & 53{,}301{,}140 & \cite{Yang26} & \textbf{53{,}305{,}764} & $4{,}624$ \\
 56 & 8 & 120 & 54{,}085{,}392 & \cite{KissNum} & \textbf{54{,}097{,}280} & $11{,}888$ \\
 57 & 9 & 153 & 54{,}534{,}176 & \cite{KissNum} & \textbf{54{,}549{,}456} & $15{,}280$ \\
-58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}918{,}562} & $25{,}140$ \\
+58 & 10 & 255 & 55{,}893{,}422 & \cite{KissNum} & \textbf{55{,}919{,}416} & $25{,}994$ \\
 59 & 11 & 302 & 56{,}505{,}668 & \cite{KissNum} & \textbf{56{,}535{,}014} & $29{,}346$ \\
-60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}511{,}882} & $34{,}759$ \\
-61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}967{,}996} & $69{,}302$ \\
+60 & 12 & 378 & 57{,}477{,}123 & \cite{KissNum} & \textbf{57{,}513{,}676} & $36{,}553$ \\
+61 & 13 & 577 & 59{,}898{,}694 & \cite{KissNum} & \textbf{59{,}971{,}830} & $73{,}136$ \\
 \bottomrule
 \end{tabular}
 \caption{Lower bounds for $K(d)$, $49\le d\le 61$. The margin is the difference from the best
-previously published value; total margin $195{,}489$. In dimensions $49$ and $50$ the images happen to be
+previously published value; total margin $201{,}971$. In dimensions $49$ and $50$ the images happen to be
 pairwise disjoint ($S=7{,}108t$), so the ceiling of the construction is attained exactly.}
 \label{tab:main}
 \end{table}
@@ -308,10 +308,10 @@ $d$ & $t$ & $S$ & max $7{,}108t$ & loss & $S/(7{,}108t)$ \\
 55 & 63  & 444{,}819     & 447{,}804     & 2{,}985  & $99.333\%$ \\
 56 & 120 & 840{,}520     & 852{,}960     & 12{,}440 & $98.542\%$ \\
 57 & 153 & 1{,}066{,}575 & 1{,}087{,}524 & 20{,}949 & $98.074\%$ \\
-58 & 255 & 1{,}751{,}026 & 1{,}812{,}540 & 61{,}514 & $96.606\%$ \\
+58 & 255 & 1{,}751{,}453 & 1{,}812{,}540 & 61{,}087 & $96.630\%$ \\
 59 & 302 & 2{,}059{,}205 & 2{,}146{,}616 & 87{,}411 & $95.928\%$ \\
-60 & 378 & 2{,}547{,}563 & 2{,}686{,}824 & 139{,}261& $94.817\%$ \\
-61 & 577 & 3{,}775{,}421 & 4{,}101{,}316 & 325{,}895& $92.054\%$ \\
+60 & 378 & 2{,}548{,}460 & 2{,}686{,}824 & 138{,}364& $94.850\%$ \\
+61 & 577 & 3{,}777{,}338 & 4{,}101{,}316 & 323{,}978& $92.101\%$ \\
 \bottomrule
 \end{tabular}
 \caption{The union sizes behind Table~\ref{tab:main}. The last column is the fraction of the
@@ -322,10 +322,10 @@ as expected from $\sum_{i<j}o(A_iA_j^{-1})$ with $o(g)\approx 2.4$ for a random 
 
 The margins are largest where the published families were furthest from their own ceiling. For
 $d=61$ the value in \cite{KissNum} corresponds to $S=3{,}740{,}770$, i.e.\ $91.6\%$ of
-$7{,}077t$, while the family given here reaches $92.05\%$ of $7{,}108t$ and gains $34{,}651$
-lines --- worth $69{,}302$ points, since every line is worth two points. Of those, at most
+$7{,}077t$, while the family given here reaches $92.10\%$ of $7{,}108t$ and gains $36{,}568$
+lines --- worth $73{,}136$ points, since every line is worth two points. Of those, at most
 $31\cdot2\cdot577 = 35{,}774$ can be attributed to the $31$ new class lines, so at least
-$16{,}764$ come from the image selection alone. Not all of the class gain survives: at small
+$18{,}362$ come from the image selection alone. Not all of the class gain survives: at small
 $t$ the ceiling $7{,}108t$ is where the family already sits, and the measured gain there is
 below the $62t$ that $31$ new lines are nominally worth. In the low dimensions the gains are necessarily
 tiny: at $d=51$ the ceiling allows $t\cdot7{,}108=42{,}648$ lines and only two of them are lost;
@@ -338,7 +338,7 @@ exceed them; every entry of Table~\ref{tab:main} is at or below its ceiling, and
 entries at the ceiling are attained exactly. Second, a random control --- the same number of
 images drawn at random rather than chosen by coverage --- loses roughly $2.4\binom{t}{2}$
 lines, since the mean of $o(g)$ over random automorphisms is $2.40$; at $t=577$ that is of the
-order of $4\cdot10^{5}$ lines, more than the $325{,}895$ lost by the optimised family. The
+order of $4\cdot10^{5}$ lines, more than the $323{,}978$ lost by the optimised family. The
 coverage optimisation, and the class growth behind it, are doing real work.
 
 \begin{figure}[t]
@@ -346,7 +346,7 @@ coverage optimisation, and the class growth behind it, are doing real work.
 \includegraphics[width=\textwidth]{fig_comparison.png}
 \caption{Left: the bounds of Table~\ref{tab:main} against the previous best published value and
 against the ceilings $52{,}416{,}000+2\,|C_0|\,t+2t$ of \eqref{eq:ceiling} for $|C_0|=7{,}077$
-and $|C_0|=7{,}108$. Right: the margin in each dimension; total $195{,}489$ points.}
+and $|C_0|=7{,}108$. Right: the margin in each dimension; total $201{,}971$ points.}
 \label{fig:main}
 \end{figure}
 
@@ -357,7 +357,7 @@ The construction is capped by
 K(48+k)\ \le\ 52{,}416{,}000+2\,|C_0|\,t+2t ,
 \end{equation}
 which for $|C_0|=7{,}108$ and $d=61$ ($t=577$) is $60{,}619{,}786$. Our value is $98.9\%$ of
-that wall, so at most $651{,}790$ further points are available in this dimension from any image
+that wall, so at most $647{,}956$ further points are available in this dimension from any image
 selection. Note that the wall moves with the class: the ceiling quoted in \cite{KissNum} for
 $d=61$ is $60{,}574{,}780$, which is \eqref{eq:ceiling} with $7{,}077$ lines. Every line found
 by the searches of Section~\ref{sec:class} raises the ceiling by $2t$; the $31$ lines we found

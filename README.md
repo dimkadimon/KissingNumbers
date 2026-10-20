@@ -2,7 +2,7 @@
 
 Explicit kissing configurations in $\mathbb{R}^d$ for $d=49,\dots,61$, verified in exact
 integer arithmetic. The lower bound improves on the best previously published value in **all
-thirteen** dimensions, by a total margin of **195,489 points**.
+thirteen** dimensions, by a total margin of **201,971 points**.
 
 | $d$ | $k$ | $t$ | tail in $\mathbb{R}^k$ | previous best | source | **this work** | margin |
 |---:|---:|---:|---|---:|---|---:|---:|
@@ -15,10 +15,10 @@ thirteen** dimensions, by a total margin of **195,489 points**.
 | 55 | 7 | 63 | $E_7$ (126) | 53,301,140 | Yang et al. [1] | **53,305,764** | +4,624 |
 | 56 | 8 | 120 | $E_8$ (240) | 54,085,392 | KissingNumbers [2] | **54,097,280** | +11,888 |
 | 57 | 9 | 153 | record code (306) | 54,534,176 | KissingNumbers [2] | **54,549,456** | +15,280 |
-| 58 | 10 | 255 | record code (510) | 55,893,422 | KissingNumbers [2] | **55,918,562** | +25,140 |
+| 58 | 10 | 255 | record code (510) | 55,893,422 | KissingNumbers [2] | **55,919,416** | +25,994 |
 | 59 | 11 | 302 | record code (604) | 56,505,668 | KissingNumbers [2] | **56,535,014** | +29,346 |
-| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,511,882** | +34,759 |
-| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,967,996** | **+69,302** |
+| 60 | 12 | 378 | $K_{12}$ (756) | 57,477,123 | KissingNumbers [2] | **57,513,676** | +36,553 |
+| 61 | 13 | 577 | record code (1154) | 59,898,694 | KissingNumbers [2] | **59,971,830** | **+73,136** |
 
 Two things are new here. First, the *class*: the published construction uses a set of 7,077
 minimal lines of $P_{48p}$ with inner products $\le 1/3$, and we grow it to **7,108** lines
@@ -123,7 +123,7 @@ results/verified.json   the verified S and N for every claimed dimension
 ## What this method cannot do
 
 The ceiling of the construction is $52{,}416{,}000+2\cdot|C_0|\,t+2t$, which with 7,108 lines
-is $60{,}619{,}786$ at $d=61$; the shipped family reaches $98.9\%$ of it, so at most $651{,}790$
+is $60{,}619{,}786$ at $d=61$; the shipped family reaches $98.9\%$ of it, so at most $647{,}956$
 further points are available in that dimension from any images. Dimensions 62 and 63 are out of
 reach even with the enlarged class (ceiling $66{,}150{,}588$ and $70{,}643{,}476$ against
 $71{,}310{,}732$ and $138{,}419{,}844$ from the Edel–Rains–Sloane chain [6]), and from $d=64$,
