@@ -1,7 +1,9 @@
 certificate for kissing49-61
 class: 7193 lines, norms [6], max |<c,c'>| = 2, distinct: yes
 formula: N = 52416000 + 2S + 2t
-written: 2026-10-20 15:04:46
+sha256(data/class_patch.json)   = f154b26919343490e595ddd5d65ab92f81a3c74d765d35fb160bc4d1039c8f08
+sha256(results/verified.json)   = daebe4b3861408a5b7622f247498bb3b00332c3705214d515058605930bd42fe
+written: 2026-10-21 00:30:06
 
 t=   1  isometries    1 ok  S=    7193  N=  52,430,388  matches results/verified.json
 t=   3  isometries    3 ok  S=   21579  N=  52,459,164  matches results/verified.json

@@ -108,12 +108,13 @@ code/curve.py       S(t) for all t up to tmax in one pass
 code/verify.py      exact independent verification of a saved family
 code/certificate.py re-checks every entry of the table and writes results/certificate.txt
 code/fetch_data.py  downloads the third-party class file, with SHA-256 checks
+code/figure.py      regenerates paper/fig_comparison.png from results/verified.json
 families/           the isometry families, one file per tail size t
 data/class_patch.json  the lines added to (and removed from) the published class
 data/external/      P48p Gram matrix and generators (Catalogue of Lattices)
 data/tails/         the tail direction systems for dimensions 57-61 (MIT, from [2])
 results/verified.json   the verified S and N for every claimed dimension
-results/certificate.txt one-line exact certificate per dimension (code/certificate.py)
+results/certificate.txt one-line exact certificate per dimension, plus the SHA-256 of data/class_patch.json (code/certificate.py)
 results/pool_stats.json pool size, word length and seed behind each shipped family
 ```
 

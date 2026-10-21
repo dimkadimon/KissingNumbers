@@ -7,7 +7,7 @@ class size, the number of isometries checked, the exact union size and the final
 
 usage: python code/certificate.py [--out results/certificate.txt]
 """
-import argparse, json, os, sys, time
+import argparse, hashlib, json, os, sys, time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,10 +23,17 @@ def main():
     G = L.load_gram()
     cls = L.load_class(grown=True)
     norms, worst = V.check_class(cls, G)
+    def sha(path):
+        return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+    patch = os.path.join(L.ROOT, "data", "class_patch.json")
+    verified_path = os.path.join(L.ROOT, "results", "verified.json")
     lines = [f"certificate for kissing49-61",
              f"class: {len(cls)} lines, norms {sorted(norms)}, "
              f"max |<c,c'>| = {worst}, distinct: yes",
              f"formula: N = 52416000 + 2S + 2t",
+             f"sha256(data/class_patch.json)   = {sha(patch)}",
+             f"sha256(results/verified.json)   = {sha(verified_path)}",
              f"written: {time.strftime('%Y-%m-%d %H:%M:%S')}", ""]
 
     verified = json.load(open(os.path.join(L.ROOT, "results", "verified.json")))

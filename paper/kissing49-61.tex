@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -51,7 +52,7 @@ largest number of non-overlapping unit spheres in $\R^d$ that can all touch one 
 sphere, an arrangement of points on the unit sphere with pairwise distances at least one.
 
 In the plane the answer is easy to see: six equal circles fit around a seventh, $K(2)=6$, and
-the centres form a hexagonal pattern. In space $K(3)=12$, the centres sitting at the vertices of
+the centres form a hexagonal pattern. In $3$D space $K(3)=12$, the centres sitting at the vertices of
 a cuboctahedron, but here already the proof is delicate, and the visual intuition is misleading
 --- the twelve neighbours leave visible gaps, which for a long time made it unclear whether a
 thirteenth sphere could be squeezed in. Beyond three dimensions the problem becomes a
@@ -173,19 +174,23 @@ passes give $7{,}082$ lines.
 draws $20$ new automorphisms and forms all images of the current class lines; only candidates
 with tightness at most $2$ are kept, which bounds memory while retaining the useful ones. On
 that restricted candidate set the search maintains the tightness of every candidate
-incrementally as lines enter and leave the solution, and repeatedly applies
+incrementally as lines enter and leave the solution.
+
+Throughout, an \emph{$(a,b)$-swap} deletes $a$ class lines and inserts $b$ candidates in their
+place, so the class grows by $b-a$ lines; an $(a,a)$-swap leaves the size unchanged. The search
+repeatedly applies
 \begin{itemize}
 \item free adds, for candidates of tightness $0$;
 \item $(1,2)$-swaps: two candidates of tightness $1$, conflicting with the same single class
       line, are compatible with each other, and replacing that line by the pair gains one;
-\item random $(1,1)$-swaps on tightness-$1$ candidates, as plateau moves that move the solution
-      between classes of equal size.
+\item random $(1,1)$-swaps on candidates of tightness $1$: these leave the size of the class
+      fixed and let the search drift across a plateau of equally large classes.
 \end{itemize}
 
-\paragraph{Stage 3: $(r,r+1)$ exchanges and restarts.} The first two stages cannot make a move
-in which a candidate is blocked by more than one class line. Stage 3 adds them: candidates that
+\paragraph{Stage 3: $(r,r+1)$ exchanges and restarts.} The first two stages never consider a
+candidate blocked by more than one class line. Stage 3 adds them: candidates that
 share the \emph{same} set of $r\le3$ blocking class lines can be exchanged for that set whenever
-$r+1$ of them are mutually compatible, which is a $(r,r+1)$-exchange; the blocker sets are
+$r+1$ of them are mutually compatible, which is a $(r,r+1)$-swap in the above sense; the blocker sets are
 recomputed from scratch for each attempt, so the move does not depend on incremental counters.
 The search is then restarted many times from the current best class with fresh automorphisms,
 which turns it into a randomised hill climb with restarts.
@@ -198,11 +203,10 @@ lines are worth up to $2t$ points each in dimension $48+k$: at $d=61$ alone the 
 from $60{,}589{,}782$ (with the published $7{,}077$ lines) to $60{,}717{,}876$.
 
 None of the three searches is a certificate of maximality; all are hill climbs from a known
-solution. The
-conflict statistics explain why the naive alternative --- drop some lines at random and refill
---- does not work: a random pool line conflicts with about ten class lines, so removing a
-handful of lines frees almost no candidate, while removing enough to help destroys the
-structured part of the class faster than refilling can restore it.
+solution. The conflict statistics also explain why the naive alternative --- drop some lines at
+random and refill --- fails: a random pool line conflicts with about ten class lines, so removing
+a handful frees almost no candidate, while removing enough to help destroys the structured part
+of the class faster than refilling restores it.
 
 \section{Choosing the images}\label{sec:images}
 
@@ -257,6 +261,40 @@ union, out of the $85\cdot577=49{,}045$ that its $85$ new class lines could supp
 absence of overlap; the shortfall is the overlap the larger class forces, not a failure of the
 search.
 
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & $t$ & $|C_0|=7{,}077$ & $7{,}082$ & $7{,}108$ & $7{,}193$ &
+      $S/(7{,}077t)$ & $S/(7{,}193t)$ \\
+\midrule
+49 & 1 & 7{,}077 & 7{,}082 & 7{,}108 & 7{,}193 & $100.000\%$ & $100.000\%$ \\
+50 & 3 & 21{,}231 & 21{,}246 & 21{,}324 & 21{,}579 & $100.000\%$ & $100.000\%$ \\
+51 & 6 & 42{,}460 & 42{,}490 & 42{,}646 & 43{,}156 & $99.995\%$ & $99.995\%$ \\
+52 & 12 & 84{,}886 & 84{,}946 & 85{,}257 & 86{,}276 & $99.955\%$ & $99.954\%$ \\
+53 & 20 & 141{,}360 & 141{,}459 & 141{,}977 & 143{,}672 & $99.873\%$ & $99.869\%$ \\
+54 & 36 & 253{,}981 & 254{,}159 & 255{,}082 & 258{,}119 & $99.690\%$ & $99.680\%$ \\
+55 & 63 & 442{,}905 & 443{,}214 & 444{,}819 & 450{,}091 & $99.339\%$ & $99.323\%$ \\
+56 & 120 & 837{,}045 & 837{,}625 & 840{,}646 & 850{,}575 & $98.564\%$ & $98.542\%$ \\
+57 & 153 & 1{,}062{,}166 & 1{,}062{,}901 & 1{,}066{,}697 & 1{,}079{,}243 & $98.096\%$ & $98.066\%$ \\
+58 & 255 & 1{,}744{,}279 & 1{,}745{,}473 & 1{,}751{,}636 & 1{,}771{,}982 & $96.656\%$ & $96.607\%$ \\
+59 & 302 & 2{,}051{,}070 & 2{,}052{,}463 & 2{,}059{,}649 & 2{,}083{,}435 & $95.968\%$ & $95.910\%$ \\
+60 & 378 & 2{,}538{,}709 & 2{,}540{,}409 & 2{,}549{,}175 & 2{,}578{,}309 & $94.901\%$ & $94.827\%$ \\
+61 & 577 & 3{,}763{,}184 & 3{,}765{,}682 & 3{,}778{,}178 & 3{,}820{,}380 & $92.157\%$ & $92.049\%$ \\
+\bottomrule
+\end{tabular}
+\caption{The ablation of Section~\ref{sec:images}. The families are those of Table~\ref{tab:main}
+and only the class changes --- the class is grown by $+5$, $+26$ and $+85$ lines in the three
+stages, so each column shows the effect of the class alone on the union of a fixed set of
+images. Every stage increases $S$ at every $t$; at $t=577$ the last stage adds $42{,}202$ lines
+of union out of the $49{,}045$ that its $85$ new class lines could supply, the difference being
+the overlap that a larger class forces. The last two columns give the fraction of $|C_0|t$
+attained with the smallest and with the largest class: the small decrease as the class grows is
+that same overlap, which is why the marginal line pays slightly less than $2t$ points.}
+\label{tab:ablation}
+\end{table}
+
 
 \section{Tails}
 
@@ -269,54 +307,19 @@ which is what the lift requires: it consumes antipodal pairs, not points.
 
 \section{Results}
 
-\begin{table}[!ht]
-\centering
-\small
-\begin{tabular}{@{}rrrrrr@{}}
-\toprule
-$d$ & $t$ & $|C_0|=7{,}077$ & $7{,}082$ & $7{,}108$ & $7{,}193$ \\
-\midrule
-49 & 1 & 7{,}077 & 7{,}082 & 7{,}108 & 7{,}193 \\
-50 & 3 & 21{,}231 & 21{,}246 & 21{,}324 & 21{,}579 \\
-51 & 6 & 42{,}460 & 42{,}490 & 42{,}646 & 43{,}156 \\
-52 & 12 & 84{,}886 & 84{,}946 & 85{,}257 & 86{,}276 \\
-53 & 20 & 141{,}360 & 141{,}459 & 141{,}977 & 143{,}672 \\
-54 & 36 & 253{,}981 & 254{,}159 & 255{,}082 & 258{,}119 \\
-55 & 63 & 442{,}905 & 443{,}214 & 444{,}819 & 450{,}091 \\
-56 & 120 & 837{,}045 & 837{,}625 & 840{,}646 & 850{,}575 \\
-57 & 153 & 1{,}062{,}166 & 1{,}062{,}901 & 1{,}066{,}697 & 1{,}079{,}243 \\
-58 & 255 & 1{,}744{,}279 & 1{,}745{,}473 & 1{,}751{,}636 & 1{,}771{,}982 \\
-59 & 302 & 2{,}051{,}070 & 2{,}052{,}463 & 2{,}059{,}649 & 2{,}083{,}435 \\
-60 & 378 & 2{,}538{,}709 & 2{,}540{,}409 & 2{,}549{,}175 & 2{,}578{,}309 \\
-61 & 577 & 3{,}763{,}184 & 3{,}765{,}682 & 3{,}778{,}178 & 3{,}820{,}380 \\
-\bottomrule
-\end{tabular}
-\caption{The ablation of Section~\ref{sec:images}. The families are those of Table~\ref{tab:main}
-and only the class changes, so each column shows the effect of the class alone on the union of a
-fixed set of images. Every stage
-increases $S$ at every $t$; at $t=577$ the last stage adds $42{,}202$ lines of union out of the
-$49{,}045$ that its $85$ new class lines could supply, the difference being the overlap that a
-larger class forces.}
-\label{tab:ablation}
-\end{table}
 
 
 \begin{table}[!ht]
 \centering
 \small
-\begin{tabular}{@{}lccccccccc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccccc@{}}
 \toprule
-$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+$k=d-48$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
 \midrule
-tail & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$ & $P_{9a}$ & $P_{10b}$ & $P_{11c}$ \\
-points $|Y|$ & 12 & 24 & 40 & 72 & 126 & 240 & 306 & 510 & 604 \\
-pairs $t$ & 6 & 12 & 20 & 36 & 63 & 120 & 153 & 255 & 302 \\
-\midrule
-$k$ & 12 & 13 & & & & & & & \\
-\midrule
-tail & $K_{12}$ & $P_{13}$ & & & & & & & \\
-points $|Y|$ & 756 & 1154 & & & & & & & \\
-pairs $t$ & 378 & 577 & & & & & & & \\
+tail & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$ & $P_{9a}$ & $P_{10b}$ & $P_{11c}$ & $K_{12}$ & $P_{13}$ \\
+points $|Y|=2t$ & 12 & 24 & 40 & 72 & 126 & 240 & 306 & 510 & 604 & 756 & 1154 \\
+pairs $t$ & 6 & 12 & 20 & 36 & 63 & 120 & 153 & 255 & 302 & 378 & 577 \\
 \bottomrule
 \end{tabular}
 \caption{The tails used, by dimension $k=d-48$ of the added space. $A_1,A_2$ (not listed) give
@@ -406,25 +409,32 @@ Two independent checks confirm that these are real gains rather than bookkeeping
 ceiling of the construction is exact and known: with every one of the $t$ classes at the maximum
 $7{,}193$ lines the totals would be $52{,}416{,}000+2\cdot7{,}193t+2t$, and no family can
 exceed them; every entry of Table~\ref{tab:main} is at or below its ceiling, and the two
-entries at the ceiling are attained exactly. Second, a random control --- the same number of
+entries at the ceiling are attained exactly. The ablation of Table~\ref{tab:ablation} separates
+the two levers: its oldest-class column, with the published $7{,}077$ lines and the same families,
+already reaches $3{,}763{,}184$ lines at $t=577$, against the $3{,}740{,}770$ of \cite{KissNum};
+crediting all eight extra class lines to the class still leaves at least $17{,}798$ lines, that
+is $35{,}596$ points, due to the choice of images. Second, a random control --- the same number of
 images drawn at random rather than chosen by coverage --- loses roughly $2.4\binom{t}{2}$
 lines, since the mean of $o(g)$ over random automorphisms is $2.40$; at $t=577$ that is of the
 order of $4\cdot10^{5}$ lines, more than the $329{,}981$ lost by the optimised family. The
 coverage optimisation, and the class growth behind it, are doing real work.
+Figure~\ref{fig:main} shows the same margins in points, and relative to the previous best and to
+the ceilings of \eqref{eq:ceiling}; Section~\ref{sec:stop} quantifies the room left above them.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_comparison.png}
 \caption{Left: the margin of Table~\ref{tab:main} over the best previously published value, as a
-percentage of that value, together with the same quantity for the ceilings
-$52{,}416{,}000+2\,|C_0|\,t+2t$ of \eqref{eq:ceiling} with $|C_0|=7{,}077$ and $|C_0|=7{,}193$.
+percentage of that value (the line at $0\%$ is the previous best), together with the same
+quantity for the ceilings $52{,}416{,}000+2\,|C_0|\,t+2t$ of \eqref{eq:ceiling} with
+$|C_0|=7{,}077$ and $|C_0|=7{,}193$.
 The curves are far below their ceilings, and the gap widens with $d$, which is where the remaining
 room lies. Right: the margin in points; total $506{,}461$.}
 \label{fig:main}
 \end{figure}
 
 
-\section{Where this method stops}
+\section{Where this method stops}\label{sec:stop}
 
 The construction is capped by
 \begin{equation}\label{eq:ceiling}
@@ -466,7 +476,7 @@ what this family can reach.
 Each configuration is specified by the $t$ integer matrices $A_1,\dots,A_t$ and is checked from
 scratch by \texttt{code/verify.py}, which
 \begin{enumerate}
-\item checks $A_iGA_i^{T}=G$ for every $i$ (exact integer arithmetic, no floating point);
+\item checks $A_iGA_i^{T}=G$ for every $i$, in exact integer arithmetic without floating point;
 \item applies \texttt{data/class\_patch.json} to the published class, which adds $125$ lines and
       deletes $9$, and checks the resulting class: $cGc^{T}=6$ for all $7{,}193$ rows and
       $|cGc'^{T}|\le 2$ for every pair of distinct rows, and that the $7{,}193$ lines are
@@ -479,8 +489,10 @@ scratch by \texttt{code/verify.py}, which
 \end{enumerate}
 The script \texttt{code/certificate.py} runs the same checks over the whole table in one pass and
 writes \texttt{results/certificate.txt}, one line per dimension, ending with an assertion that
-every entry agrees with \texttt{results/verified.json}; the pool size, word length and random seed
-behind each shipped family are recorded in \texttt{results/pool\_stats.json}.
+every entry agrees with \texttt{results/verified.json}, and records the SHA-256 checksums of
+\texttt{data/class\_patch.json} and \texttt{results/verified.json}, so that a revision can be
+cited unambiguously; pool size, word length and random seed behind each family are recorded in
+\texttt{results/pool\_stats.json}.
 The premises taken from the literature are only two: that the minimal shell of $P_{48p}$ has
 $52{,}416{,}000$ vectors of norm $6$ \cite{CS99,Catalogue}, and Theorem~\ref{thm:lift}
 \cite{Yang26}. The $7{,}077$-line class is the one supplied with \cite{Yang26}, and the added
@@ -497,6 +509,7 @@ program, the comparison with the published bounds, and the preparation of this m
 verification code and the distributed certificates.
 
 \begin{thebibliography}{11}
+\small
 
 \bibitem[CKMRV17]{CKMRV17}
 H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
@@ -517,8 +530,8 @@ Y. Edel, E. M. Rains and N. J. A. Sloane,
 \emph{On kissing numbers in dimensions 32 to 128},
 Electron. J. Combin. \textbf{5} (1998), Research Paper 22; arXiv:math/0207291.
 
-\bibitem[KN26]{KissNum}
-\emph{KissingNumbers}, public repository, 2026,
+\bibitem[Kra26]{KissNum}
+A. Kravatskiy, \emph{KissingNumbers}, public repository, 2026,
 \url{https://github.com/alexlegeartis/KissingNumbers}, in particular
 \texttt{verifications/improved/dim49-63-p48-caps}.
 
