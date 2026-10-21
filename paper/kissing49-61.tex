@@ -7,7 +7,16 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{needspace}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
 \usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {2.8ex plus -1ex minus -.2ex}{1.3ex plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,8 +49,7 @@ antipodal pairs and $S$ the size of the \emph{union} of $t$ isometric images of 
 maximised as a maximum-coverage problem by greedy search with iterated local search over pools
 of $4{,}000$ automorphic images, reaching $92$--$100\%$ of the trivial bound $7{,}193t$. All
 results are verified in exact integer arithmetic, and the certificates are distributed with the
-code. Code and data: \url{https://github.com/dimkadimon/KissingNumbers}, archived for
-this version as the tag \texttt{v7}.
+code. Code and data: \url{https://github.com/dimkadimon/KissingNumbers}.
 \end{abstract}
 
 \section{Introduction}
@@ -240,21 +248,6 @@ sit at $99.95\%$ or above, where $1$-swaps alone close everything that is left. 
 search from an existing family and adding $4{,}000$ fresh images moves $S$ by thousands of
 lines, whereas local search on a fixed pool moves it by tens.
 
-\paragraph{Why the images cannot simply be taken disjoint.} One might hope for a family whose
-images are pairwise disjoint, which would attain $S=|C_0|t$ exactly. Write
-$o(g)=|C_0\cap C_0g|$ for an automorphism $g$; the loss $|C_0|t-S$ is
-$\sum_{i<j}o(A_iA_j^{-1})$ at first order. For $120$ random automorphisms the mean of $o(g)$ is
-$2.40$ (histogram: $0$ in $12$ cases, $1$ in $21$, $2$ in $37$, $3$ in $26$, $4$ in $12$,
-$5$ in $7$, $6$ in $3$, $7$ in $2$), so a random family loses about
-$2.4\binom{t}{2}$ lines, which is the same order as the losses we observe. Cyclic families
-behave differently: if $g$ has odd order $m$, the union of the $m$ powers reaches
-$99.6$--$99.9\%$ of $m\cdot 7{,}077$ (for $m=11$, $121$ lines lost out of $77{,}847$), but
-every even-order element we sampled had $g^{m/2}=-\mathrm{Id}$, so its cyclic family contains
-only $m/2$ distinct images and the union collapses to at most half the ceiling. Disjointness by
-construction therefore needs a family with no short relations, not a single generator; this is
-the same obstruction that the ceiling analysis of \cite{KissNum} describes, and we have not
-overcome it.
-
 \paragraph{Ablation.} Table~\ref{tab:ablation} separates the two levers: the families are held
 fixed and only the class changes. Every stage of the growth from $7{,}077$ to $7{,}193$ lines
 increases $S$ at every $t$, and at $t=577$ the last stage alone is worth $42{,}202$ lines of
@@ -296,7 +289,23 @@ that same overlap, which is why the marginal line pays slightly less than $2t$ p
 \label{tab:ablation}
 \end{table}
 
+\paragraph{Why the images cannot simply be taken disjoint.} One might hope for a family whose
+images are pairwise disjoint, which would attain $S=|C_0|t$ exactly. Write
+$o(g)=|C_0\cap C_0g|$ for an automorphism $g$; the loss $|C_0|t-S$ is
+$\sum_{i<j}o(A_iA_j^{-1})$ at first order. For $120$ random automorphisms the mean of $o(g)$ is
+$2.40$ (histogram: $0$ in $12$ cases, $1$ in $21$, $2$ in $37$, $3$ in $26$, $4$ in $12$,
+$5$ in $7$, $6$ in $3$, $7$ in $2$), so a random family loses about
+$2.4\binom{t}{2}$ lines, which is the same order as the losses we observe. Cyclic families
+behave differently: if $g$ has odd order $m$, the union of the $m$ powers reaches
+$99.6$--$99.9\%$ of $m\cdot 7{,}077$ (for $m=11$, $121$ lines lost out of $77{,}847$), but
+every even-order element we sampled had $g^{m/2}=-\mathrm{Id}$, so its cyclic family contains
+only $m/2$ distinct images and the union collapses to at most half the ceiling. Disjointness by
+construction therefore needs a family with no short relations, not a single generator; this is
+the same obstruction that the ceiling analysis of \cite{KissNum} describes, and we have not
+overcome it.
 
+
+\needspace{15\baselineskip}
 \section{Tails}
 
 By Theorem~\ref{thm:lift} the tail may be any kissing configuration of $\R^k$ containing $t$
@@ -304,13 +313,7 @@ antipodal pairs; it does not have to be a lattice shell. Table~\ref{tab:tails} l
 used, with the number of points $|Y|=2t$ and of antipodal pairs $t$. All of them are antipodal,
 which is what the lift requires: it consumes antipodal pairs, not points.
 
-
-
-\section{Results}
-
-
-
-\begin{table}[!ht]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -333,7 +336,14 @@ norm, antipodal, all pairwise inner products $\le1/2$, numerical rank $k$.}
 \label{tab:tails}
 \end{table}
 
-\begin{table}[!ht]
+
+
+\section{Results}
+
+
+
+
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -510,7 +520,7 @@ program, the comparison with the published bounds, and the preparation of this m
 verification code and the distributed certificates.
 
 \begin{thebibliography}{11}
-\small
+\footnotesize\setlength{\itemsep}{1pt}
 
 \bibitem[CKMRV17]{CKMRV17}
 H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
