@@ -6,3 +6,20 @@ authors:
 date-released: 2026-10-20
 license: MIT
 url: "https://github.com/dimkadimon/KissingNumbers"
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2611.01906"
+    description: "arXiv DOI of the accompanying paper"
+preferred-citation:
+  type: article
+  title: "Improved lower bounds for the kissing number in dimensions 49 to 61"
+  authors:
+    - family-names: Kamenetsky
+      given-names: Dmitry
+  year: 2026
+  journal: "arXiv"
+  volume: "arXiv:2611.01906"
+  url: "https://arxiv.org/abs/2611.01906"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2611.01906"

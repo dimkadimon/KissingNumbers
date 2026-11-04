@@ -1,5 +1,9 @@
 # Kissing numbers in dimensions 49–61
 
+**Paper:** *Improved lower bounds for the kissing number in dimensions 49 to 61*,
+[arXiv:2611.01906](https://arxiv.org/abs/2611.01906) [math.MG] —
+this repository is the code, data and certificates behind it.
+
 Explicit kissing configurations in $\mathbb{R}^d$ for $d=49,\dots,61$, verified in exact
 integer arithmetic. The lower bound improves on the best previously published value in **all
 thirteen** dimensions, by a total margin of **506,461 points**.
@@ -116,6 +120,7 @@ data/tails/         the tail direction systems for dimensions 57-61 (MIT, from [
 results/verified.json   the verified S and N for every claimed dimension
 results/certificate.txt one-line exact certificate per dimension, plus the SHA-256 of data/class_patch.json (code/certificate.py)
 results/pool_stats.json pool size, word length and seed behind each shipped family
+paper/              the manuscript: LaTeX source, compiled PDF, Figure 1 (arXiv:2611.01906)
 ```
 
 ## Provenance and credits
@@ -143,6 +148,10 @@ one is the open "class problem", the same one that [2] describes for the Leech l
 $\Gamma_{72}$.
 
 ## References
+
+The paper is D. Kamenetsky, *Improved lower bounds for the kissing number in dimensions 49 to 61*,
+[arXiv:2611.01906](https://arxiv.org/abs/2611.01906) (2026), doi:10.48550/arXiv.2611.01906;
+the sources are in `paper/`. Works cited above:
 
 1. S. Yang, R. Zhao, J. Wu, et al., *Large-scale autonomous discovery of kissing number
    constructions*, arXiv:2609.35051 (2026).
